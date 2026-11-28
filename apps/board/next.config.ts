@@ -26,7 +26,9 @@ const scriptSrc = isDev
 const nextConfig: NextConfig = {
   distDir: process.env.MW_BOARD_DIST_DIR ?? '.next',
   output: 'standalone',
+  transpilePackages: ["@moonwitness/ui", "@moonwitness/assets"],
   experimental: {
+    externalDir: true,
     agentUpgrade: 'security',
   },
   async headers() {

@@ -1,0 +1,17 @@
+name: Script Count Policy
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  script-count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Check script policy
+        run: node scripts/ci/check-script-count.mjs .

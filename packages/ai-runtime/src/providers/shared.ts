@@ -1,6 +1,6 @@
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
-import { isPublicWebhookAddress, validateWebhookUrl } from '@moonwitness/orm-integration';
+import { isPublicWebhookAddress, validateWebhookUrl } from '@moonwitness/types';
 import type { JsonValue } from '@moonwitness/types';
 import { isLoopbackHostname } from '@moonwitness/types';
 import { sanitizeProviderMessage, type RedactionContext } from '../redaction.js';

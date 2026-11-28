@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { appendRocksoulEvent, parseRocksoulSseEvent } from './ai/rocksoul-sse';
 import {
   applyMwEchoStatusEvent,

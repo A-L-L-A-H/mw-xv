@@ -44,7 +44,7 @@ export interface ProjectTaskSyncFields {
   readonly due_date?: string;
 }
 
-const TODO_PRIORITY_MAP: Readonly<Record<string, TaskPriority>> = {
+const TASK_PRIORITY_MAP: Readonly<Record<string, TaskPriority>> = {
   p0: 'urgent',
   critical: 'urgent',
   urgent: 'urgent',
@@ -57,7 +57,7 @@ const TODO_PRIORITY_MAP: Readonly<Record<string, TaskPriority>> = {
   low: 'low',
 };
 
-const TODO_STATUS_MAP: Readonly<Record<string, TaskStatus>> = {
+const TASK_STATUS_MAP: Readonly<Record<string, TaskStatus>> = {
   open: 'backlog',
   todo: 'backlog',
   backlog: 'backlog',
@@ -96,12 +96,12 @@ export function toWorkContractSource(taskId: number): WorkContractSourceRef {
 
 export function normalizeTodoPriority(value: string | null | undefined): TaskPriority {
   if (!value) return 'normal';
-  return TODO_PRIORITY_MAP[value.trim().toLowerCase()] ?? 'normal';
+  return TASK_PRIORITY_MAP[value.trim().toLowerCase()] ?? 'normal';
 }
 
 export function normalizeTodoStatus(value: string | null | undefined): TaskStatus {
   if (!value) return 'backlog';
-  return TODO_STATUS_MAP[value.trim().toLowerCase()] ?? 'backlog';
+  return TASK_STATUS_MAP[value.trim().toLowerCase()] ?? 'backlog';
 }
 
 export function mapTodoTaskToProjectTaskFields(
@@ -146,14 +146,14 @@ export interface ProjectDependencyGraphSummary {
   readonly ready_task_ids: readonly number[];
 }
 
-const REVERSE_TODO_PRIORITY_MAP: Readonly<Record<TaskPriority, string>> = {
+const REVERSE_TASK_PRIORITY_MAP: Readonly<Record<TaskPriority, string>> = {
   urgent: 'p0',
   high: 'p1',
   normal: 'p2',
   low: 'p3',
 };
 
-const REVERSE_TODO_STATUS_MAP: Readonly<Record<TaskStatus, string>> = {
+const REVERSE_TASK_STATUS_MAP: Readonly<Record<TaskStatus, string>> = {
   backlog: 'todo',
   in_progress: 'doing',
   blocked: 'blocked',
@@ -178,8 +178,8 @@ export function mapProjectTaskToTodoSnapshot(task: {
     code,
     title,
     ...(task.description?.trim() ? { summary: task.description.trim() } : {}),
-    priority: REVERSE_TODO_PRIORITY_MAP[task.priority] ?? 'p2',
-    status: REVERSE_TODO_STATUS_MAP[task.status] ?? 'todo',
+    priority: REVERSE_TASK_PRIORITY_MAP[task.priority] ?? 'p2',
+    status: REVERSE_TASK_STATUS_MAP[task.status] ?? 'todo',
     ...(task.blocked_reason?.trim() ? { blocked_reason: task.blocked_reason.trim() } : {}),
     ...(task.due_date?.trim() ? { due_date: task.due_date.trim() } : {}),
   };

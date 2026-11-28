@@ -16,6 +16,7 @@ import {
   type WaqfMerkleInput,
   type ZakatCalculationInput,
 } from './sharia-engine.js';
+import { calculateMurabahahSchedule, verifyHalalCertificate } from './sharia-psak102.js';
 
 const ZAKAT_TYPES = ['maal', 'fitrah', 'profession', 'trade', 'agriculture', 'livestock', 'rikaz'];
 const ASSET_CATEGORIES = [
@@ -201,12 +202,58 @@ async function handleWaqfAppend(req: HttpReq, reply: HttpReply) {
   }
 }
 
+async function handleMurabahahSchedule(req: HttpReq, reply: HttpReply) {
+  const auth = requireAuth(req, reply);
+  if (!auth) return;
+  if (!isRecord(req.body)) {
+    return reply.code(400).send({ success: false, error: 'Invalid payload: body must be object' });
+  }
+  const required = ['acquisitionCostMinor', 'profitMarginMinor', 'tenorMonths', 'startDate'];
+  if (missingKeys(req.body, required).length > 0) {
+    return reply.code(400).send({ success: false, error: 'Missing required Murabahah fields' });
+  }
+  try {
+    const data = calculateMurabahahSchedule({
+      acquisitionCostMinor: Number(req.body.acquisitionCostMinor),
+      profitMarginMinor: Number(req.body.profitMarginMinor),
+      downPaymentMinor: optionalNum(req.body.downPaymentMinor),
+      tenorMonths: Number(req.body.tenorMonths),
+      startDate: String(req.body.startDate),
+    });
+    return reply.code(200).send({ success: true, data });
+  } catch (err: unknown) {
+    return reply.code(400).send({ success: false, error: (err as Error).message });
+  }
+}
+
+async function handleHalalVerify(req: HttpReq, reply: HttpReply) {
+  const auth = requireAuth(req, reply);
+  if (!auth) return;
+  if (!isRecord(req.body)) {
+    return reply.code(400).send({ success: false, error: 'Invalid payload: body must be object' });
+  }
+  const required = ['certificateNumber', 'status', 'certificateExpiry', 'criticalFindingsCount'];
+  if (missingKeys(req.body, required).length > 0) {
+    return reply.code(400).send({ success: false, error: 'Missing required Halal fields' });
+  }
+  const data = verifyHalalCertificate({
+    certificateNumber: String(req.body.certificateNumber),
+    status: String(req.body.status),
+    certificateExpiry: String(req.body.certificateExpiry),
+    criticalFindingsCount: Number(req.body.criticalFindingsCount),
+    referenceDate: req.body.referenceDate as string | undefined,
+  });
+  return reply.code(200).send({ success: true, data });
+}
+
 export const shariaHttpPlugin: AddonHttpPlugin = async (app) => {
   app.post('/api/sharia/zakat/calculate', handleZakatCalculate);
   app.post('/api/sharia/contracts/validate', handleContractValidate);
   app.post('/api/sharia/profit-sharing/post', handleProfitSharingPost);
   app.post('/api/sharia/waqf/merkle-verify', handleWaqfVerify);
   app.post('/api/sharia/waqf/merkle-append', handleWaqfAppend);
+  app.post('/api/sharia/murabahah/schedule', handleMurabahahSchedule);
+  app.post('/api/sharia/halal/verify', handleHalalVerify);
 };
 
 export const httpPlugin = shariaHttpPlugin;

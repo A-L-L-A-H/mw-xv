@@ -161,9 +161,12 @@ jobs:
           bun --filter @moonwitness/client test
           bun --filter @moonwitness/jobs test
           bun --filter @moonwitness/logger test
+          bun --filter @moonwitness/orm test
           bunx --cwd packages/orm-sharia vitest run
           bunx --cwd packages/orm-whatsapp vitest run
           bunx --cwd apps/api vitest run --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts
+      - name: Run deterministic AI evaluation gates
+        run: bun run ai:eval:check
 
   postgres-integration:
     runs-on: ubuntu-24.04

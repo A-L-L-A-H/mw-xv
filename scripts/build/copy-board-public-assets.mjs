@@ -1,10 +1,10 @@
-﻿import { cp, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const source = path.join(root, 'packages/assets');
+const source = path.join(root, 'node_modules/@moonwitness/assets');
 const target = path.join(root, 'apps/board/public');
 const publicAssetDirectories = [
   'brand',

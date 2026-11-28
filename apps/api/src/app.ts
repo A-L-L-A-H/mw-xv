@@ -8,6 +8,8 @@ import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import rateLimit from '@fastify/rate-limit';
 import type { Knex } from 'knex';
+import securityHeadersPlugin from './middleware/security-headers.js';
+import globalRateLimitPlugin from './middleware/rate-limit.js';
 import {
   LocalFileAttachmentStorage,
   S3AttachmentStorage,
@@ -218,6 +220,7 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
   });
 
   await app.register(observabilityPlugin);
+  await app.register(securityHeadersPlugin);
 
   const routes: { method: string; url: string }[] = [];
   app.decorate('routeList', routes);
@@ -267,6 +270,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   await app.register(ormPlugin, { db });
   app.addHook('onClose', async () => db.destroy());
+
+  await app.register(globalRateLimitPlugin);
 
   await app.register(rateLimit, {
     global: false,

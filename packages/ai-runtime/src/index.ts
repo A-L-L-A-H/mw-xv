@@ -66,3 +66,4 @@ export * from './workspace-tools.js';
 export * from './incident-healer.js';
 export * from './canonical-json.js';
 export * from './sort-utils.js';
+export * from './cloudflare-agent-adapter.js';

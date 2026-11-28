@@ -199,7 +199,7 @@ function SettingsPageContent({
   const [storedPreferences] = useState<BoardPreferences>(readPreferences);
   const [preferenceDraft, setPreferenceDraft] = useState<Partial<BoardPreferences>>({});
   const [saved, setSaved] = useState(false);
-  const savedTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
+  const savedTimerRef = useRef<number | null>(null);
   useEffect(() => {
     return () => {
       if (savedTimerRef.current !== null) {

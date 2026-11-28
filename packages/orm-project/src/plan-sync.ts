@@ -9,7 +9,7 @@
  * Split-Authority is preserved.
  */
 
-import { normalizeOrmTaskCode } from '@moonwitness/plan-taskos';
+import { normalizeOrmTaskCode } from '@moonwitness/types';
 import type {
   MilestoneStatus,
   TaskPriority,

@@ -26,5 +26,14 @@ export {
   type WaqfMerkleInput,
   type WaqfMerkleResult,
 } from './sharia-engine.js';
+export {
+  calculateMurabahahSchedule,
+  verifyHalalCertificate,
+  type MurabahahScheduleInput,
+  type MurabahahInstallment,
+  type MurabahahScheduleResult,
+  type HalalCertificateCheckInput,
+  type HalalCertificateCheckResult,
+} from './sharia-psak102.js';
 
 export { shariaSeedManifest } from './seed-manifest.js';

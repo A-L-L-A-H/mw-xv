@@ -27,10 +27,10 @@ import { Job, jobsManifest } from '@moonwitness/jobs';
 import { manifest as organizationManifest } from '@moonwitness/orm-organization';
 import { manifest as workflowManifest } from '@moonwitness/orm-workflow';
 import { LocalFileAttachmentStorage, manifest as storageManifest } from '@moonwitness/orm-storage';
-import { manifest as notificationManifest } from '../../orm-notification/dist/index.js';
-import { manifest as requestManifest } from '../../orm-request/dist/index.js';
-import { manifest as integrationManifest } from '../../orm-integration/dist/index.js';
-import { manifest as knowledgeManifest } from '../../orm-knowledge/dist/index.js';
+import { manifest as notificationManifest } from '@moonwitness/orm-notification';
+import { manifest as requestManifest } from '@moonwitness/orm-request';
+import { manifest as integrationManifest } from '@moonwitness/orm-integration';
+import { manifest as knowledgeManifest } from '@moonwitness/orm-knowledge';
 import {
   Agent,
   AgentRun,
