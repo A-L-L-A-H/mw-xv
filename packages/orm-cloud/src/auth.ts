@@ -48,6 +48,71 @@ export function classifySecret(value: string | undefined | null): SecretQuality 
   return 'ok';
 }
 
+function isUrlSchemeCode(code: number): boolean {
+  return (
+    (code >= 0x61 && code <= 0x7a) ||
+    (code >= 0x41 && code <= 0x5a) ||
+    (code >= 0x30 && code <= 0x39) ||
+    code === 0x2b ||
+    code === 0x2d ||
+    code === 0x2e
+  );
+}
+
+function findUrlAuthorityEnd(value: string, schemeEnd: number): number {
+  for (let index = schemeEnd + 3; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    if (code <= 0x20 || code === 0x2f || code === 0x3f || code === 0x23) return index;
+  }
+  return value.length;
+}
+
+function findUrlSchemeStart(value: string, schemeEnd: number): number {
+  let start = schemeEnd;
+  while (start > 0 && isUrlSchemeCode(value.charCodeAt(start - 1))) start -= 1;
+  return start;
+}
+
+function hasLetter(value: string): boolean {
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    if ((code >= 0x61 && code <= 0x7a) || (code >= 0x41 && code <= 0x5a)) return true;
+  }
+  return false;
+}
+
+function redactUrlUserInfo(value: string, marker: string): string {
+  let output = '';
+  let cursor = 0;
+
+  while (cursor < value.length) {
+    const schemeEnd = value.indexOf('://', cursor);
+    if (schemeEnd === -1) break;
+
+    const schemeStart = findUrlSchemeStart(value, schemeEnd);
+    const authorityEnd = findUrlAuthorityEnd(value, schemeEnd);
+    const authority = value.slice(schemeEnd + 3, authorityEnd);
+    if (schemeStart === schemeEnd || !hasLetter(value.slice(schemeStart, schemeEnd))) {
+      output += value.slice(cursor, schemeEnd + 3);
+      cursor = schemeEnd + 3;
+      continue;
+    }
+
+    const colon = authority.indexOf(':');
+    const at = authority.lastIndexOf('@');
+    if (colon === -1 || at <= colon) {
+      output += value.slice(cursor, authorityEnd);
+      cursor = authorityEnd;
+      continue;
+    }
+
+    output += `${value.slice(cursor, schemeEnd + 3)}${marker}@${authority.slice(at + 1)}`;
+    cursor = authorityEnd;
+  }
+
+  return output + value.slice(cursor);
+}
+
 /**
  * Removes known secret values and common secret-bearing syntax from text before
  * it reaches logs, API errors, audit payloads or stored deployment output.
@@ -69,7 +134,7 @@ export function redactSecrets(
   }
 
   // URL userinfo (scheme://user:password@host).
-  output = output.replace(/([a-z][a-z0-9+.-]*):\/\/[^\s/@:]+:[^\s/@]+@/giu, `$1://${marker}@`);
+  output = redactUrlUserInfo(output, marker);
   // Authorization schemes.
   output = output.replace(
     /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/giu,
