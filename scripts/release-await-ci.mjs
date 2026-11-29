@@ -40,13 +40,30 @@ export function selectExactCiRun(
  * @param {Array<{name:string,status?:string,conclusion?:string|null,head_sha?:string}>} checkRuns
  * @param {string} sha
  * @param {string[]} requiredChecks
+ * @param {{check_suite_id?:number, check_suite?:{id?:number}}|undefined} [selectedRun]
  */
-export function verifyExactCheckRuns(checkRuns, sha, requiredChecks) {
+export function verifyExactCheckRuns(checkRuns, sha, requiredChecks, selectedRun) {
   if (!fullShaPattern.test(sha) || !Array.isArray(requiredChecks) || requiredChecks.length === 0)
     return { passed: false, reason: 'invalid verification input' };
+  const selectedSuiteId = selectedRun?.check_suite_id ?? selectedRun?.check_suite?.id;
+  const hasSuiteFilter = Number.isSafeInteger(selectedSuiteId);
+  const selectedRunMarker = Number.isSafeInteger(selectedRun?.id)
+    ? `/actions/runs/${selectedRun.id}/`
+    : undefined;
   const byName = new Map();
   for (const check of Array.isArray(checkRuns) ? checkRuns : []) {
     if (check?.head_sha && check.head_sha !== sha) continue;
+    const checkSuiteId = check?.check_suite?.id ?? check?.check_suite_id;
+    if (hasSuiteFilter && checkSuiteId !== selectedSuiteId) continue;
+    if (!hasSuiteFilter && selectedRunMarker) {
+      const checkRunUrls = [
+        check?.details_url,
+        check?.check_suite?.details_url,
+        check?.check_suite?.html_url,
+      ].filter((url) => typeof url === 'string');
+      if (checkRunUrls.length > 0 && !checkRunUrls.some((url) => url.includes(selectedRunMarker)))
+        continue;
+    }
     const current = byName.get(check?.name);
     if (!current || Number(check?.id ?? 0) > Number(current.id ?? 0))
       byName.set(check?.name, check);
@@ -78,7 +95,12 @@ export function evaluateAwaitEvidence(evidence, options) {
       done: false,
       reason: `exact-SHA CI run ${run.id} concluded ${run.conclusion ?? 'unknown'}`,
     };
-  const checks = verifyExactCheckRuns(evidence.checkRuns, options.sha, options.requiredChecks);
+  const checks = verifyExactCheckRuns(
+    evidence.checkRuns,
+    options.sha,
+    options.requiredChecks,
+    run
+  );
   if (!checks.passed) return { done: false, reason: checks.reason };
   return { done: true, runId: run.id };
 }
