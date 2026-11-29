@@ -368,6 +368,7 @@ async function cmdComplete(repoRoot: string, args: ParsedArgs, json: boolean): P
       sessionId: (args.flags.session as string | undefined) ?? `cli-${Date.now()}`,
       agentRuntime: (args.flags.agent as string | undefined) ?? "cli",
       autoCommit: args.flags.commit === true,
+      requireCleanScope: bundle.manifest.execution_policy.require_clean_scope,
       baselineDirtyFiles: baseline,
     });
     out(result, json);

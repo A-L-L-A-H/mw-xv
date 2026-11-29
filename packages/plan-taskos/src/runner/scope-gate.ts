@@ -62,11 +62,11 @@ export async function inspectChangedFiles(
   const gitRunner = options?.gitRunner;
 
   if (gitRunner) {
-    const result = await gitRunner("git status --porcelain", repoRoot);
+    const result = await gitRunner("git status --porcelain -uall", repoRoot);
     return parseGitStatus(result.stdout);
   }
 
-  const output = execSync("git status --porcelain", {
+  const output = execSync("git status --porcelain -uall", {
     cwd: repoRoot,
     encoding: "utf8",
     maxBuffer: 1024 * 1024,
