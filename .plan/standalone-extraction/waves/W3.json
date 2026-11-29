@@ -103,11 +103,13 @@
       "kind": "task",
       "title": "Extract mw-orm-base canonical package",
       "lifecycle": {
-        "status": "blocked",
+        "status": "todo",
         "delivery_stage": "na",
         "model_tier": "flash",
         "risk_tier": "R1",
-        "attempts": 4
+        "attempts": 0,
+        "blocked_at": null,
+        "blocked_reason": null
       },
       "governance": {
         "owner_files": [
@@ -841,11 +843,13 @@
       "kind": "gate",
       "title": "Seal Wave 3 gate evidence",
       "lifecycle": {
-        "status": "blocked",
+        "status": "todo",
         "delivery_stage": "na",
         "model_tier": "flash",
         "risk_tier": "R1",
-        "attempts": 4
+        "attempts": 0,
+        "blocked_at": null,
+        "blocked_reason": null
       },
       "governance": {
         "owner_files": [
