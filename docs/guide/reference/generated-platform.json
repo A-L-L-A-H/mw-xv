@@ -928,7 +928,7 @@
       "test:knowledge-cli:built": "node --test scripts/knowledge/validate.test.mjs scripts/knowledge/snapshot.test.mjs scripts/knowledge/legacy-inventory.test.mjs scripts/knowledge/ingest.test.mjs scripts/knowledge/revelation-identity.test.mjs scripts/knowledge/rebuild.test.mjs",
       "test:maintenance-incidents": "node --test scripts/maintenance-incident.test.mjs",
       "test:package-manager": "node --test scripts/package-manager.test.mjs",
-      "test:pipeline-gates": "node --test scripts/ci-gate.test.mjs scripts/review-ci-evidence.test.mjs scripts/release-await-ci.test.mjs scripts/github-rulesets.test.mjs scripts/promotion-policy-gate.test.mjs scripts/roadmap/resolve-gate-failure-issue.test.mjs scripts/roadmap/gate-failure-issue.test.mjs",
+      "test:pipeline-gates": "node --test scripts/ci-gate.test.mjs scripts/publish-governance-statuses.test.mjs scripts/review-ci-evidence.test.mjs scripts/release-await-ci.test.mjs scripts/github-rulesets.test.mjs scripts/promotion-policy-gate.test.mjs scripts/roadmap/resolve-gate-failure-issue.test.mjs scripts/roadmap/gate-failure-issue.test.mjs",
       "test:platform-audit": "node --test scripts/platform-audit.test.mjs",
       "test:promotion-policy": "node --test scripts/git-range.test.mjs scripts/promotion-risk.test.mjs scripts/promotion-approval.test.mjs",
       "test:promotion-report": "node --test scripts/render-promotion-report.test.mjs",
@@ -10936,5 +10936,5 @@
       "path": "/whatsapp/readyz"
     }
   ],
-  "generatedFromSha256": "eeaa668001f7e7f90afa9ccded2a48e34a0b550b8ca6e2cc9dccbf2a5a5ce604"
+  "generatedFromSha256": "933e55a10948796b74263ba79c8059ee0fb311891767570e993af0a959ac8ea5"
 }

@@ -487,11 +487,23 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      statuses: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Aggregate CI lane results
+        id: aggregate
         env:
           CI_GATE_RESULTS: ${{ toJSON(needs) }}
         run: node scripts/ci-gate.mjs
+      - name: Publish governance commit statuses
+        if: steps.aggregate.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GH_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SUBJECT: ${{ github.event.head_commit.message || github.event.pull_request.title }}
+          CI_GATE_RESULTS: ${{ toJSON(needs) }}
+        run: node scripts/publish-governance-statuses.mjs
