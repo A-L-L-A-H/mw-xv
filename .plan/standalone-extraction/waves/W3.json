@@ -659,8 +659,8 @@
       "kind": "task",
       "title": "Record Wave 3 divergence diffs",
       "lifecycle": {
-        "status": "backlog",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "argon",
         "risk_tier": "R1",
         "attempts": 2

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "task_urn": "urn:mw:work:moonwitness/mw-xv:standalone-extraction:W3/W3T08",
+  "code": "W3T08",
+  "parent_proof_hashes": [],
+  "commands": [
+    {
+      "cmd": "node -e const f=require('fs').readFileSync('.plan/standalone-extraction/diffs/W3.md','utf8'); for(const k of ['orm','orm-base','jobs','auth','orm-integration','orm-observability','byte-identical','check-api-surface.mjs']) if(!f.includes(k)) process.exit(1)",
+      "exit_code": 0,
+      "duration_ms": 70,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_excerpt": "\n"
+    }
+  ],
+  "diff_files": [],
+  "owner_files_verified": true,
+  "acceptance_criteria_state": [
+    {
+      "criterion": "diff table covers all six packages",
+      "satisfied": true
+    },
+    {
+      "criterion": "diff records byte-identical packages",
+      "satisfied": true
+    },
+    {
+      "criterion": "diff records divergent packages",
+      "satisfied": true
+    },
+    {
+      "criterion": "diff records observability dependency narrowing",
+      "satisfied": true
+    },
+    {
+      "criterion": "diff references API fingerprint check",
+      "satisfied": true
+    }
+  ],
+  "commit_sha": null,
+  "model_tier": "argon",
+  "agent_runtime": "cli",
+  "verified_at": "2026-11-29T12:43:28.125Z",
+  "envelope_sha256": "b41bd2761f93ad534ea120a1915a1b5278bc8c8d54271af75c7bbb52fb7d0bbb"
+}
