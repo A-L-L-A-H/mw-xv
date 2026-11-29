@@ -103,8 +103,8 @@
       "kind": "task",
       "title": "Extract mw-orm-base canonical package",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "na",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "flash",
         "risk_tier": "R1",
         "attempts": 0,
