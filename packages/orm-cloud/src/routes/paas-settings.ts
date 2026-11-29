@@ -13,8 +13,6 @@ import {
   verifyAgentDns,
 } from '../providers/moonwitness-mesh.js';
 import {
-  CLOUD_READ_RATE_LIMIT,
-  CLOUD_WRITE_RATE_LIMIT,
   safeCloudErrorText,
   type CloudRouteContext,
 } from './context.js';
@@ -33,7 +31,7 @@ export function registerPaasSettingsAndMeshRoutes(routeCtx: CloudRouteContext): 
     controlPlaneFetch,
   } = routeCtx;
 
-  fastify.get('/api/cloud/paas/settings', CLOUD_READ_RATE_LIMIT, async (req, reply) => {
+  fastify.get('/api/cloud/paas/settings', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/settings');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;
@@ -70,7 +68,7 @@ export function registerPaasSettingsAndMeshRoutes(routeCtx: CloudRouteContext): 
       expectedIpv4?: string;
       checkHttps?: boolean;
     };
-  }>('/api/cloud/paas/settings/verify-dns', CLOUD_WRITE_RATE_LIMIT, async (req, reply) => {
+  }>('/api/cloud/paas/settings/verify-dns', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/settings/verify-dns');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;
@@ -108,7 +106,7 @@ export function registerPaasSettingsAndMeshRoutes(routeCtx: CloudRouteContext): 
       publicPortEnabled?: boolean;
       publicIpv4?: string;
     };
-  }>('/api/cloud/paas/settings/apply', CLOUD_WRITE_RATE_LIMIT, async (req, reply) => {
+  }>('/api/cloud/paas/settings/apply', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/settings/apply');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;
@@ -180,7 +178,7 @@ export function registerPaasSettingsAndMeshRoutes(routeCtx: CloudRouteContext): 
 
   fastify.post<{ Body: { wildcardDomain?: string } }>(
     '/api/cloud/paas/settings/promote-wildcard',
-    CLOUD_WRITE_RATE_LIMIT,
+    { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
     async (req, reply) => {
       const rule = ruleFor('/api/cloud/paas/settings/promote-wildcard');
       const authCtx = requireAuthorizedModelAccess(req, reply, rule);
@@ -233,7 +231,7 @@ export function registerPaasSettingsAndMeshRoutes(routeCtx: CloudRouteContext): 
     }
   );
 
-  fastify.get('/api/cloud/paas/mesh/status', CLOUD_READ_RATE_LIMIT, async (req, reply) => {
+  fastify.get('/api/cloud/paas/mesh/status', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/mesh/status');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;

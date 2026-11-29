@@ -50,6 +50,9 @@ paths = [
   "^packages/paas-template-pack-coolify/",
   "^packages/paas-template-pack-dokploy/",
   "^packages/paas-template-pack-bigbear/",
+  "^packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-coolify/",
+  "^packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-dokploy/",
+  "^packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-bigbear/",
 ]
 
 [[allowlists]]

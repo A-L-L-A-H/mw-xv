@@ -1,6 +1,4 @@
 import {
-  CLOUD_READ_RATE_LIMIT,
-  CLOUD_WRITE_RATE_LIMIT,
   normalizeBackupRecord,
   safeCloudErrorText,
   type CloudRouteContext,
@@ -19,7 +17,7 @@ export function registerPaasBackupRoutes(routeCtx: CloudRouteContext): void {
     controlPlaneFetch,
   } = routeCtx;
 
-  fastify.get('/api/cloud/paas/backups', CLOUD_READ_RATE_LIMIT, async (req, reply) => {
+  fastify.get('/api/cloud/paas/backups', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/backups');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;
@@ -50,7 +48,7 @@ export function registerPaasBackupRoutes(routeCtx: CloudRouteContext): void {
     }
   });
 
-  fastify.post('/api/cloud/paas/backups/postgres', CLOUD_WRITE_RATE_LIMIT, async (req, reply) => {
+  fastify.post('/api/cloud/paas/backups/postgres', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/backups/postgres');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;
@@ -81,7 +79,7 @@ export function registerPaasBackupRoutes(routeCtx: CloudRouteContext): void {
     }
   });
 
-  fastify.post('/api/cloud/paas/backups/restore', CLOUD_WRITE_RATE_LIMIT, async (req, reply) => {
+  fastify.post('/api/cloud/paas/backups/restore', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const rule = ruleFor('/api/cloud/paas/backups/restore');
     const authCtx = requireAuthorizedModelAccess(req, reply, rule);
     if (!authCtx) return;
