@@ -197,6 +197,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-accounting",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-accounting",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-ai",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-ai",
@@ -281,6 +287,12 @@
       "scripts": ["build", "test"]
     },
     {
+      "name": "@moonwitness/orm-hr",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-hr",
+      "scripts": ["build", "test"]
+    },
+    {
       "name": "@moonwitness/orm-identity",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-identity",
@@ -296,6 +308,12 @@
       "name": "@moonwitness/orm-integration",
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-integration",
+      "scripts": ["build", "test"]
+    },
+    {
+      "name": "@moonwitness/orm-inventory",
+      "version": "1.0.0-rc.1",
+      "directory": "packages/orm-inventory",
       "scripts": ["build", "test"]
     },
     {
@@ -405,24 +423,6 @@
       "version": "1.0.0-rc.1",
       "directory": "packages/orm-workflow",
       "scripts": ["build", "test"]
-    },
-    {
-      "name": "paas-template-pack-bigbear",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/paas-template-pack-bigbear",
-      "scripts": []
-    },
-    {
-      "name": "paas-template-pack-coolify",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/paas-template-pack-coolify",
-      "scripts": []
-    },
-    {
-      "name": "paas-template-pack-dokploy",
-      "version": "1.0.0-rc.1",
-      "directory": "packages/paas-template-pack-dokploy",
-      "scripts": []
     },
     {
       "name": "paas-template-pack-moonwitness",
@@ -613,6 +613,10 @@
       "build": "tsc",
       "test": "vitest run"
     },
+    "@moonwitness/orm-accounting": {
+      "build": "tsc",
+      "test": "vitest run"
+    },
     "@moonwitness/orm-ai": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
@@ -669,6 +673,10 @@
       "build": "tsc",
       "test": "vitest run"
     },
+    "@moonwitness/orm-hr": {
+      "build": "tsc",
+      "test": "vitest run"
+    },
     "@moonwitness/orm-identity": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
@@ -680,6 +688,10 @@
     "@moonwitness/orm-integration": {
       "build": "tsc",
       "test": "tsc -p tsconfig.check.json && vitest run"
+    },
+    "@moonwitness/orm-inventory": {
+      "build": "tsc",
+      "test": "vitest run"
     },
     "@moonwitness/orm-isp": {
       "build": "tsc",
@@ -10924,5 +10936,5 @@
       "path": "/whatsapp/readyz"
     }
   ],
-  "generatedFromSha256": "4078b3dd3adda57019e6e1c02aa8f0947849fc053d9c83b18239a46bc382d3b2"
+  "generatedFromSha256": "eeaa668001f7e7f90afa9ccded2a48e34a0b550b8ca6e2cc9dccbf2a5a5ce604"
 }

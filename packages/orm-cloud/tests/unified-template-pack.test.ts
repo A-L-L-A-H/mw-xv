@@ -1,5 +1,4 @@
 import { beforeAll, describe, expect, it, beforeEach } from 'vitest';
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
   canonicalTemplateSlug,
@@ -11,15 +10,9 @@ import {
 import { clearCoolifyTemplateCatalogCache } from '../src/coolify-template-pack.js';
 
 beforeAll(() => {
-  if (!process.env.MW_TEMPLATES_DIR) {
-    const defaultPacks = 'z:/repo/mw-templates';
-    const fallbackFixtures = path.resolve(__dirname, 'fixtures/mw-templates');
-    if (existsSync(path.resolve(defaultPacks, 'packs/paas-template-pack-coolify/service-templates.json'))) {
-      process.env.MW_TEMPLATES_DIR = defaultPacks;
-    } else if (existsSync(fallbackFixtures)) {
-      process.env.MW_TEMPLATES_DIR = fallbackFixtures;
-    }
-  }
+  process.env.MW_TEMPLATES_DIR = path.resolve(__dirname, 'fixtures/mw-templates');
+  clearUnifiedTemplateCatalogCache();
+  clearCoolifyTemplateCatalogCache();
 });
 
 describe('canonicalTemplateSlug', () => {
