@@ -24,6 +24,7 @@ const check = (name, conclusion = 'success', overrides = {}) => ({
   head_sha: sha,
   status: 'completed',
   conclusion,
+  check_suite: { id: 100 },
   ...overrides,
 });
 const options = {
@@ -80,9 +81,36 @@ test('requires both governance checks on the exact SHA', () => {
   );
 });
 
+test('ignores same-name checks from another workflow run or suite on the same SHA', () => {
+  const selectedRun = run({ id: 12, check_suite: { id: 120 } });
+  const selectedChecks = [
+    check('ci-gate', 'success', {
+      check_suite: { id: 120, html_url: 'https://github.com/A-L-L-A-H/mw-xv/actions/runs/12/job/1' },
+    }),
+  ];
+  assert.equal(
+    verifyExactCheckRuns(
+      [
+        check('ci-gate', 'failure', {
+          id: 2,
+          check_suite: { id: 999, html_url: 'https://github.com/A-L-L-A-H/mw-xv/actions/runs/11/job/2' },
+        }),
+        ...selectedChecks,
+      ],
+      sha,
+      ['ci-gate'],
+      selectedRun
+    ).passed,
+    true
+  );
+});
+
 test('await is retry-safe: existing successful evidence converges without another dispatch', async () => {
   const verdict = evaluateAwaitEvidence(
-    { runs: [run()], checkRuns: [check('ci-gate'), check('policy-gate')] },
+    {
+      runs: [run()],
+      checkRuns: [check('ci-gate'), check('policy-gate')],
+    },
     options
   );
   assert.equal(verdict.done, true);
