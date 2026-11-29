@@ -1,8 +1,6 @@
 import { controlPlaneAuthHeaders, redactSecrets } from '../auth.js';
 import { readBoundedResponseBody } from '../probe.js';
 import {
-  CLOUD_READ_RATE_LIMIT,
-  CLOUD_WRITE_RATE_LIMIT,
   safeCloudErrorText,
   type CloudRouteContext,
 } from './context.js';
@@ -22,7 +20,7 @@ export function registerSystemUpdateRoutes(routeCtx: CloudRouteContext): void {
 
   fastify.get<{ Querystring: { force?: string } }>(
     '/api/cloud/system/update',
-    CLOUD_READ_RATE_LIMIT,
+    { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } },
     async (req, reply) => {
       const rule = ruleFor('/api/cloud/system/update');
       const authCtx = requireAuthorizedModelAccess(req, reply, rule);
@@ -64,7 +62,7 @@ export function registerSystemUpdateRoutes(routeCtx: CloudRouteContext): void {
 
   fastify.post<{ Body: { version?: string } }>(
     '/api/cloud/system/update/apply',
-    CLOUD_WRITE_RATE_LIMIT,
+    { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } },
     async (req, reply) => {
       const rule = ruleFor('/api/cloud/system/update/apply');
       const authCtx = requireAuthorizedModelAccess(req, reply, rule);

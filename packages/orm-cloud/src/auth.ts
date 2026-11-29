@@ -41,7 +41,7 @@ export function classifySecret(value: string | undefined | null): SecretQuality 
   if (
     trimmed.length < MIN_SECRET_LENGTH ||
     WEAK_SECRETS.has(trimmed.toLowerCase()) ||
-    /^(.)\1+$/u.test(trimmed)
+    new Set([...trimmed]).size === 1
   ) {
     return 'weak';
   }
