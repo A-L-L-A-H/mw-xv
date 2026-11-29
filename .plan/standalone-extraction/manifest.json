@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "standalone-extraction",
+  "title": "Standalone Package Extraction & Duplicate Elimination",
+  "repo": {
+    "org": "moonwitness",
+    "name": "mw-xv",
+    "target_branch": "dev"
+  },
+  "adr_file": ".plan/standalone-extraction/ADR-001-standalone-extraction.md",
+  "execution_policy": {
+    "max_attempts_per_task": 3,
+    "default_model_tier": "flash",
+    "escalation_chain": [
+      "flash",
+      "neon",
+      "argon",
+      "human"
+    ],
+    "require_clean_scope": true,
+    "auto_commit": false
+  },
+  "projections": {
+    "github_fold_mode": "wave",
+    "taskos_project": "standalone-extraction",
+    "orm_project_code": "standalone-extraction"
+  },
+  "waves": [
+    {
+      "id": "W1",
+      "title": "Wave 1 — Registry, Auditors, and Leaf Packages",
+      "wave_file": ".plan/standalone-extraction/waves/W1.json",
+      "spec_file": ".plan/standalone-extraction/specs/W1.md",
+      "depends_on": []
+    },
+    {
+      "id": "W2",
+      "title": "Wave 2 — Shared Platform Packages",
+      "wave_file": ".plan/standalone-extraction/waves/W2.json",
+      "spec_file": ".plan/standalone-extraction/specs/W2.md",
+      "depends_on": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "Wave 3 — ORM Core and Observability",
+      "wave_file": ".plan/standalone-extraction/waves/W3.json",
+      "spec_file": ".plan/standalone-extraction/specs/W3.md",
+      "depends_on": [
+        "W2"
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "Wave 4 — AI, Pack Families, and Vertical Addons",
+      "wave_file": ".plan/standalone-extraction/waves/W4.json",
+      "spec_file": ".plan/standalone-extraction/specs/W4.md",
+      "depends_on": [
+        "W3"
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "Wave 5 — Apps, Tools, and Fleet Cutover",
+      "wave_file": ".plan/standalone-extraction/waves/W5.json",
+      "spec_file": ".plan/standalone-extraction/specs/W5.md",
+      "depends_on": [
+        "W4"
+      ]
+    }
+  ],
+  "documents": []
+}
