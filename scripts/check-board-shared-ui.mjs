@@ -911,7 +911,11 @@ export async function auditWorkspacePolicy(workspaceRoot, options = {}) {
   validateUiGovernancePolicy(policy);
   const uiManifest =
     options.uiManifest ??
-    (await readManifest(path.join(workspaceRoot, 'packages/ui/package.json')));
+    (await readManifest(
+      (await optionalStat(path.join(workspaceRoot, 'packages/ui/package.json')))
+        ? path.join(workspaceRoot, 'packages/ui/package.json')
+        : path.join(workspaceRoot, 'node_modules/@moonwitness/ui/package.json')
+    ));
   const { apps, violations } = await discoverWorkspaceApps(workspaceRoot, policy);
   const adoption = [];
   const publicUi = {};
