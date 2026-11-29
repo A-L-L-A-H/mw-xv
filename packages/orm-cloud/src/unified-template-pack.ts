@@ -73,6 +73,18 @@ export function canonicalTemplateSlug(id: string): string {
 }
 
 function resolvePackDir(packName: string, envKey: string): string {
+  const customTemplatesDir = process.env.MW_TEMPLATES_DIR?.trim();
+  if (customTemplatesDir) {
+    const directCandidate = path.resolve(customTemplatesDir, packName);
+    if (existsSync(directCandidate)) {
+      return directCandidate;
+    }
+    const packsCandidate = path.resolve(customTemplatesDir, 'packs', packName);
+    if (existsSync(packsCandidate)) {
+      return packsCandidate;
+    }
+  }
+
   const envDir = process.env[envKey]?.trim();
   if (envDir && existsSync(envDir)) {
     return path.resolve(envDir);
@@ -93,6 +105,22 @@ function resolvePackDir(packName: string, envKey: string): string {
   const fallback = path.resolve(baseDir, `../../${packName}`);
   if (existsSync(fallback)) {
     return fallback;
+  }
+
+  // Also check fixtures directory
+  const fixturesFallback = path.resolve(baseDir, `../tests/fixtures/mw-templates/${packName}`);
+  if (existsSync(fixturesFallback)) {
+    return fixturesFallback;
+  }
+  const fixturesDistFallback = path.resolve(baseDir, `../../tests/fixtures/mw-templates/${packName}`);
+  if (existsSync(fixturesDistFallback)) {
+    return fixturesDistFallback;
+  }
+
+  // Also check default external repo layout z:/repo/mw-templates
+  const defaultRepoPath = path.resolve(`z:/repo/mw-templates/packs/${packName}`);
+  if (existsSync(defaultRepoPath)) {
+    return defaultRepoPath;
   }
 
   throw new Error(`Unable to locate template pack: ${packName}`);

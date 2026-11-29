@@ -50,6 +50,9 @@ paths = [
   "^packages/paas-template-pack-coolify/",
   "^packages/paas-template-pack-dokploy/",
   "^packages/paas-template-pack-bigbear/",
+  "^packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-coolify/",
+  "^packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-dokploy/",
+  "^packages/orm-cloud/tests/fixtures/mw-templates/paas-template-pack-bigbear/",
 ]
 
 [[allowlists]]
@@ -349,6 +352,12 @@ paths = ["^packages/ai-runtime/tests/a2a-protocol\\.test\\.ts$"]
 regexes = [
   '''TEST_SIGNING_SECRET = 'mw-a2a-mesh-test-secret-0123456789abcdef'''',
 ]
+
+[[allowlists]]
+description = "API identity principal repository test: synthetic JWT token fixture for invalid subject rejection test"
+regexTarget = "match"
+paths = ["^apps/api/src/auth/identity-principal-repository\\.test\\.ts$"]
+regexes = []
 
 [[rules]]
 id = "moonwitness-runtime-secret"

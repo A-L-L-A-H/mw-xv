@@ -1,11 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import path from 'node:path';
 import {
   listCoolifyTemplates,
   getCoolifyTemplateDetail,
   compileCoolifyCompose,
+  clearCoolifyTemplateCatalogCache,
   type CoolifyTemplateDetail,
   type CompileCoolifyComposeResult,
 } from '../src/index.js';
+
+beforeAll(() => {
+  process.env.MW_TEMPLATES_DIR = path.resolve(__dirname, 'fixtures/mw-templates');
+  clearCoolifyTemplateCatalogCache();
+});
 
 describe('Coolify Template Pack (390+ templates)', () => {
   it('loads catalog with total >= 350 and zero unhandled parse errors', () => {

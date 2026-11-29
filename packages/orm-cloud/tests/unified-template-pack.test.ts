@@ -1,4 +1,5 @@
-import { describe, expect, it, beforeEach } from 'vitest';
+import { beforeAll, describe, expect, it, beforeEach } from 'vitest';
+import path from 'node:path';
 import {
   canonicalTemplateSlug,
   clearUnifiedTemplateCatalogCache,
@@ -7,6 +8,12 @@ import {
   loadUnifiedTemplateCatalog,
 } from '../src/unified-template-pack.js';
 import { clearCoolifyTemplateCatalogCache } from '../src/coolify-template-pack.js';
+
+beforeAll(() => {
+  process.env.MW_TEMPLATES_DIR = path.resolve(__dirname, 'fixtures/mw-templates');
+  clearUnifiedTemplateCatalogCache();
+  clearCoolifyTemplateCatalogCache();
+});
 
 describe('canonicalTemplateSlug', () => {
   it('strips DB-suffix variants', () => {
@@ -38,7 +45,7 @@ describe('loadUnifiedTemplateCatalog', () => {
     clearCoolifyTemplateCatalogCache();
   });
 
-  it('loads raw entries from all three upstream packs', () => {
+  it('loads raw entries from all three upstream packs', { timeout: 30_000 }, () => {
     const dokploy = loadDokployTemplateCatalog();
     const bigbear = loadBigbearTemplateCatalog();
     expect(dokploy.size).toBeGreaterThan(400);

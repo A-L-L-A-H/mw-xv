@@ -57,6 +57,18 @@ const HOST_NAMESPACE_KEYS = ['network_mode', 'pid', 'ipc', 'uts'] as const;
 const catalogCache = new Map<string, Map<string, CoolifyTemplateEntry>>();
 
 export function resolveCoolifyServiceTemplatesPath(): string {
+  const customTemplatesDir = process.env.MW_TEMPLATES_DIR?.trim();
+  if (customTemplatesDir) {
+    const directCandidate = path.resolve(customTemplatesDir, 'paas-template-pack-coolify/service-templates.json');
+    if (existsSync(directCandidate)) {
+      return directCandidate;
+    }
+    const packsCandidate = path.resolve(customTemplatesDir, 'packs/paas-template-pack-coolify/service-templates.json');
+    if (existsSync(packsCandidate)) {
+      return packsCandidate;
+    }
+  }
+
   const envDir = process.env.MW_COOLIFY_TEMPLATE_PACK_DIR?.trim();
   if (envDir) {
     const candidate = path.resolve(envDir, 'service-templates.json');
@@ -86,6 +98,22 @@ export function resolveCoolifyServiceTemplatesPath(): string {
   const distFallback = path.resolve(baseDir, '../../../paas-template-pack-coolify/service-templates.json');
   if (existsSync(distFallback)) {
     return distFallback;
+  }
+
+  // Also check fixtures directory
+  const fixturesFallback = path.resolve(baseDir, '../tests/fixtures/mw-templates/paas-template-pack-coolify/service-templates.json');
+  if (existsSync(fixturesFallback)) {
+    return fixturesFallback;
+  }
+  const fixturesDistFallback = path.resolve(baseDir, '../../tests/fixtures/mw-templates/paas-template-pack-coolify/service-templates.json');
+  if (existsSync(fixturesDistFallback)) {
+    return fixturesDistFallback;
+  }
+
+  // Also check default external repo layout z:/repo/mw-templates
+  const defaultRepoPath = path.resolve('z:/repo/mw-templates/packs/paas-template-pack-coolify/service-templates.json');
+  if (existsSync(defaultRepoPath)) {
+    return defaultRepoPath;
   }
 
   throw new Error('Unable to locate paas-template-pack-coolify/service-templates.json');

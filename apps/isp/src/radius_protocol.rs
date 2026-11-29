@@ -9,9 +9,18 @@ pub mod codes {
     pub const ACCESS_REJECT: u8 = 3;
     pub const ACCOUNTING_REQUEST: u8 = 4;
     pub const ACCOUNTING_RESPONSE: u8 = 5;
+    #[allow(dead_code)]
     pub const DISCONNECT_REQUEST: u8 = 40;
+    #[allow(dead_code)]
     pub const DISCONNECT_ACK: u8 = 41;
+    #[allow(dead_code)]
     pub const DISCONNECT_NAK: u8 = 42;
+    #[allow(dead_code)]
+    pub const COA_REQUEST: u8 = 43;
+    #[allow(dead_code)]
+    pub const COA_ACK: u8 = 44;
+    #[allow(dead_code)]
+    pub const COA_NAK: u8 = 45;
 }
 
 #[allow(dead_code)]
@@ -88,11 +97,12 @@ pub fn encode_vsa(vendor_id: u32, vendor_type: u8, value: &[u8]) -> RadiusAttrib
 }
 
 /// Decodes a VSA value, rejecting malformed vendor-length fields.
-pub fn decode_vsa_value<'a>(
-    attr: &'a RadiusAttribute,
+#[allow(dead_code)]
+pub fn decode_vsa_value(
+    attr: &RadiusAttribute,
     vendor_id: u32,
     vendor_type: u8,
-) -> Option<&'a [u8]> {
+) -> Option<&[u8]> {
     if attr.attr_type != attr_type::VENDOR_SPECIFIC || attr.value.len() < 6 {
         return None;
     }
@@ -225,6 +235,7 @@ impl RadiusAttribute {
         }
     }
 
+    #[allow(dead_code)]
     pub fn u32(attr_type: u8, value: u32) -> Self {
         Self {
             attr_type,
@@ -366,13 +377,13 @@ pub fn decrypt_pap_password(
     request_authenticator: &[u8; 16],
     secret: &[u8],
 ) -> Option<String> {
-    if encrypted.is_empty() || encrypted.len() % 16 != 0 {
+    if encrypted.is_empty() || !encrypted.len().is_multiple_of(16) {
         return None;
     }
     let mut out = Vec::with_capacity(encrypted.len());
     let mut prev_block = request_authenticator.as_slice();
 
-    for chunk in encrypted.chunks_exact(16) {
+    for chunk in encrypted.as_chunks::<16>().0 {
         let mut hasher = Md5::new();
         hasher.update(secret);
         hasher.update(prev_block);
@@ -390,19 +401,20 @@ pub fn decrypt_pap_password(
 }
 
 /// RFC 2865 §5.2 PAP password encryption (used by clients/tests)
+#[allow(dead_code)]
 pub fn encrypt_pap_password(
     password: &str,
     request_authenticator: &[u8; 16],
     secret: &[u8],
 ) -> Vec<u8> {
     let raw = password.as_bytes();
-    let padded_len = ((raw.len().max(1) + 15) / 16) * 16;
+    let padded_len = raw.len().max(1).div_ceil(16) * 16;
     let mut padded = vec![0u8; padded_len];
     padded[..raw.len()].copy_from_slice(raw);
 
     let mut out = Vec::with_capacity(padded_len);
     let mut prev_block = *request_authenticator;
-    for chunk in padded.chunks_exact(16) {
+    for chunk in padded.as_chunks::<16>().0 {
         let mut hasher = Md5::new();
         hasher.update(secret);
         hasher.update(prev_block);
@@ -456,9 +468,32 @@ pub fn verify_accounting_authenticator(raw_packet: &[u8], secret: &[u8]) -> bool
     constant_time_eq(&raw_packet[4..20], &expected)
 }
 
+/// Normalizes a MAC address string (e.g. `AA:BB:CC:DD:EE:FF`, `aa-bb-cc-dd-ee-ff`,
+/// `aabb.ccdd.eeff`, `aabbccddeeff`) into lowercase colon-separated `aa:bb:cc:dd:ee:ff`.
+pub fn normalize_mac(raw: &str) -> Option<String> {
+    let hex: String = raw
+        .chars()
+        .filter(|c| !matches!(c, ':' | '-' | '.' | ' '))
+        .collect::<String>()
+        .to_ascii_lowercase();
+    if hex.len() != 12 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    let mut out = String::with_capacity(17);
+    for (idx, chunk) in hex.as_bytes().chunks_exact(2).enumerate() {
+        if idx > 0 {
+            out.push(':');
+        }
+        out.push(chunk[0] as char);
+        out.push(chunk[1] as char);
+    }
+    Some(out)
+}
+
 /// RFC 5176 §3.2 Dynamic Authorization Request (CoA / Disconnect):
 /// Request-Authenticator = MD5(Code + ID + Length + 16*0 + Attributes + Secret)
-pub fn encode_disconnect_request(
+pub fn encode_rfc5176_request(
+    code: u8,
     identifier: u8,
     attributes: &[RadiusAttribute],
     secret: &[u8],
@@ -470,7 +505,7 @@ pub fn encode_disconnect_request(
     let total_len = (20 + attr_bytes.len()) as u16;
 
     let mut buf = BytesMut::with_capacity(total_len as usize);
-    buf.put_u8(codes::DISCONNECT_REQUEST);
+    buf.put_u8(code);
     buf.put_u8(identifier);
     buf.put_u16(total_len);
     buf.extend_from_slice(&[0u8; 16]);
@@ -481,8 +516,23 @@ pub fn encode_disconnect_request(
     hasher.update(secret);
     let digest = hasher.finalize();
     buf[4..20].copy_from_slice(&digest);
-
     buf.to_vec()
+}
+
+pub fn encode_disconnect_request(
+    identifier: u8,
+    attributes: &[RadiusAttribute],
+    secret: &[u8],
+) -> Vec<u8> {
+    encode_rfc5176_request(codes::DISCONNECT_REQUEST, identifier, attributes, secret)
+}
+
+pub fn encode_coa_request(
+    identifier: u8,
+    attributes: &[RadiusAttribute],
+    secret: &[u8],
+) -> Vec<u8> {
+    encode_rfc5176_request(codes::COA_REQUEST, identifier, attributes, secret)
 }
 
 /// RFC 2865 §3 / RFC 5176 §3.3 Response-Authenticator verification:
@@ -508,6 +558,7 @@ pub fn verify_response_authenticator(
     constant_time_eq(&raw_packet[4..20], &expected)
 }
 
+#[allow(dead_code)]
 pub fn sign_accounting_request(raw_packet: &mut [u8], secret: &[u8]) {
     if raw_packet.len() < 20 {
         return;
