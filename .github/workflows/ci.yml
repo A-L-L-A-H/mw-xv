@@ -498,6 +498,7 @@ jobs:
           CI_GATE_RESULTS: ${{ toJSON(needs) }}
         run: node scripts/ci-gate.mjs
       - name: Publish governance commit statuses
+        if: steps.aggregate.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

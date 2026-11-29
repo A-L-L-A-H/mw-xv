@@ -203,6 +203,10 @@ test('ci.yml publishes governance commit statuses for pushes and pull requests',
   assert.notEqual(publishIndex, -1, 'governance status publication step is missing');
   const publishBlock = lines.slice(publishIndex, publishIndex + 12);
   assert.ok(
+    publishBlock.some((line) => line.includes("steps.aggregate.outcome == 'success'")),
+    'status publication must be gated on the successful aggregate result'
+  );
+  assert.ok(
     publishBlock.some((line) => line.includes('github.event.pull_request.head.sha || github.sha')),
     'statuses must target the exact PR head or pushed commit'
   );
