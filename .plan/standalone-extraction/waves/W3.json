@@ -841,11 +841,11 @@
       "kind": "gate",
       "title": "Seal Wave 3 gate evidence",
       "lifecycle": {
-        "status": "backlog",
-        "delivery_stage": "local",
-        "model_tier": "argon",
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "flash",
         "risk_tier": "R1",
-        "attempts": 2
+        "attempts": 3
       },
       "governance": {
         "owner_files": [
