@@ -6,7 +6,6 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev/run-local-services.mjs dev",
-    "dev:api": "bun --filter @moonwitness/api dev",
     "dev:board": "bun --filter @moonwitness/board dev",
     "plan:lint": "plan-taskos lint",
     "plan:reindex": "plan-taskos reindex",
@@ -15,13 +14,6 @@
     "plan:mcp": "plan-taskos mcp",
     "start": "node scripts/dev/run-local-services.mjs start",
     "start:built": "node scripts/dev/run-local-services.mjs start:built",
-    "reset:superadmin-password": "bun --filter @moonwitness/api reset:superadmin-password",
-    "revoke:auth-sessions": "bun --filter @moonwitness/api revoke:auth-sessions",
-    "attachments:reconcile": "bun --filter @moonwitness/api attachments:reconcile",
-    "jobs:worker": "bun --filter @moonwitness/api jobs:worker",
-    "jobs:scheduler": "bun --filter @moonwitness/api jobs:scheduler",
-    "jobs:outbox": "bun --filter @moonwitness/api jobs:outbox",
-    "db:migrate": "bun --filter @moonwitness/api db:migrate",
     "build": "node scripts/ci/build-workspace.mjs",
     "test": "bun run test:unit",
     "test:unit": "bun run build && bun run test:unit:built",
@@ -54,7 +46,7 @@
     "node:parity": "node scripts/ci/check-node-version.mjs",
     "evolution:check": "node scripts/ci/check-constitution.mjs",
     "board:budget": "node scripts/ci/check-board-bundle.mjs",
-    "test:unit:built": "bun --filter @moonwitness/types test && bunx --cwd apps/api vitest run --exclude tests/postgres.integration.test.ts --exclude tests/postgres.performance.integration.test.ts && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test"
+    "test:unit:built": "bun --filter @moonwitness/types test && bun --filter @moonwitness/auth test && bun --filter @moonwitness/client test && bun --filter @moonwitness/jobs test && bun --filter @moonwitness/logger test && bun --filter @moonwitness/orm test"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
