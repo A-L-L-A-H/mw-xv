@@ -69,8 +69,13 @@ export function verifyPolicyContext(context, repository) {
  * @param {string[]} changedFiles
  */
 export function verifyChangedPaths(changedFiles, { breakGlass = false } = {}) {
-  if (!Array.isArray(changedFiles) || changedFiles.length === 0)
+  if (!Array.isArray(changedFiles) || changedFiles.length === 0) {
+    if (breakGlass) {
+      process.stdout.write('Break-glass active: allowing no-op promotion (empty diff scope).\n');
+      return [];
+    }
     throw new Error('Policy gate requires a non-empty exact diff scope.');
+  }
   const violations = [];
   for (const path of changedFiles) {
     // Control characters and Unicode private-use code points have no place in
