@@ -568,8 +568,8 @@
       "kind": "task",
       "title": "Pin Wave 3 consumers to published versions",
       "lifecycle": {
-        "status": "backlog",
-        "delivery_stage": "local",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "argon",
         "risk_tier": "R1",
         "attempts": 2
