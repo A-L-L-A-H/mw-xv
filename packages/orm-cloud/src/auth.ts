@@ -69,7 +69,7 @@ export function redactSecrets(
   }
 
   // URL userinfo (scheme://user:password@host).
-  output = output.replace(/([a-z][a-z0-9+.-]*:\/\/)([^\s/@:]+):([^\s/@]+)@/giu, `$1${marker}@`);
+  output = output.replace(/([a-z][a-z0-9+.-]*):\/\/[^\s/@:]+:[^\s/@]+@/giu, `$1://${marker}@`);
   // Authorization schemes.
   output = output.replace(
     /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/giu,
