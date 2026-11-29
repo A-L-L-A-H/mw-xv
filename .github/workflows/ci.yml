@@ -498,12 +498,11 @@ jobs:
           CI_GATE_RESULTS: ${{ toJSON(needs) }}
         run: node scripts/ci-gate.mjs
       - name: Publish governance commit statuses
-        if: github.event_name == 'push' && steps.aggregate.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          GH_SHA: ${{ github.sha }}
+          GH_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          COMMIT_SUBJECT: ${{ github.event.head_commit.message }}
+          COMMIT_SUBJECT: ${{ github.event.head_commit.message || github.event.pull_request.title }}
           CI_GATE_RESULTS: ${{ toJSON(needs) }}
         run: node scripts/publish-governance-statuses.mjs

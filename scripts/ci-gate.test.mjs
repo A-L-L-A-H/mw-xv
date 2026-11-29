@@ -197,6 +197,21 @@ test('ci.yml close-on-green stays guarded by exact-SHA evidence', () => {
   assert.ok(resolverIndex > snapshotIndex, 'resolver must run only after exact-SHA verification');
 });
 
+test('ci.yml publishes governance commit statuses for pushes and pull requests', () => {
+  const lines = workflowJob(workflow, 'ci-gate');
+  const publishIndex = lines.findIndex((line) => line.includes('name: Publish governance commit statuses'));
+  assert.notEqual(publishIndex, -1, 'governance status publication step is missing');
+  const publishBlock = lines.slice(publishIndex, publishIndex + 12);
+  assert.ok(
+    publishBlock.some((line) => line.includes('github.event.pull_request.head.sha || github.sha')),
+    'statuses must target the exact PR head or pushed commit'
+  );
+  assert.ok(
+    !publishBlock.some((line) => line.includes("github.event_name == 'push'")),
+    'pull requests need the same governance statuses as pushes'
+  );
+});
+
 test('cancelled or skipped lanes never satisfy the aggregate, even with successes', () => {
   const aggregate = Object.fromEntries(requiredJobs.map((job) => [job, { result: 'success', outputs: {} }]));
   aggregate['unit-tests'] = { result: 'cancelled', outputs: {} };
