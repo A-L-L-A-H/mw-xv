@@ -103,11 +103,11 @@
       "kind": "task",
       "title": "Extract mw-orm-base canonical package",
       "lifecycle": {
-        "status": "backlog",
-        "delivery_stage": "local",
-        "model_tier": "neon",
+        "status": "blocked",
+        "delivery_stage": "na",
+        "model_tier": "flash",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 3
       },
       "governance": {
         "owner_files": [
@@ -198,9 +198,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -291,9 +291,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -384,9 +384,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -477,9 +477,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -570,9 +570,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -661,9 +661,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -752,9 +752,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
@@ -843,9 +843,9 @@
       "lifecycle": {
         "status": "backlog",
         "delivery_stage": "local",
-        "model_tier": "neon",
+        "model_tier": "argon",
         "risk_tier": "R1",
-        "attempts": 1
+        "attempts": 2
       },
       "governance": {
         "owner_files": [
