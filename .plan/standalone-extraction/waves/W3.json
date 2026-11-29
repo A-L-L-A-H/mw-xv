@@ -843,8 +843,8 @@
       "kind": "gate",
       "title": "Seal Wave 3 gate evidence",
       "lifecycle": {
-        "status": "todo",
-        "delivery_stage": "na",
+        "status": "done",
+        "delivery_stage": "verified_dev",
         "model_tier": "flash",
         "risk_tier": "R1",
         "attempts": 0,
