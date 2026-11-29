@@ -1,5 +1,6 @@
 export * from './models.js';
 export * from './runtime.js';
+export * from './handler-registry.js';
 export * from './lifecycle-events.js';
 export * from './dead-letter.js';
 export * from './addon-registration.js';

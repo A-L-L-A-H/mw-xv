@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
-const apiTarget = process.env.BOARD_API_TARGET ?? 'http://127.0.0.1:3000';
+const apiTarget =
+  process.env.BOARD_API_TARGET ?? process.env.MW_DOCK_URL ?? 'http://127.0.0.1:3000';
 const proxyPrefixes = [
   '/admin/:path*',
   '/api/:path*',
@@ -26,7 +27,9 @@ const scriptSrc = isDev
 const nextConfig: NextConfig = {
   distDir: process.env.MW_BOARD_DIST_DIR ?? '.next',
   output: 'standalone',
+  transpilePackages: ["@moonwitness/ui", "@moonwitness/assets"],
   experimental: {
+    externalDir: true,
     agentUpgrade: 'security',
   },
   async headers() {

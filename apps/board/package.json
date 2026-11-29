@@ -8,8 +8,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "node ../../scripts/copy-board-public-assets.mjs && next dev -p 5173",
-    "build": "node ../../scripts/copy-board-public-assets.mjs && next build",
+    "dev": "node ../../scripts/build/copy-board-public-assets.mjs && next dev -p 5173",
+    "build": "node ../../scripts/build/copy-board-public-assets.mjs && next build",
     "start": "node ../../scripts/prepare-board-standalone.mjs && node ../../scripts/start-board.mjs",
     "start:built": "node ../../scripts/prepare-board-standalone.mjs && node ../../scripts/start-board.mjs",
     "typecheck": "tsc --noEmit",
@@ -17,10 +17,10 @@
     "preview": "node ../../scripts/prepare-board-standalone.mjs && node .next/standalone/apps/board/server.js"
   },
   "dependencies": {
-    "@moonwitness/assets": "workspace:*",
-    "@moonwitness/client": "workspace:*",
-    "@moonwitness/types": "workspace:*",
-    "@moonwitness/ui": "workspace:*",
+    "@moonwitness/assets": "file:Z:/repo/mw-design/packages/assets",
+    "@moonwitness/client": "^1.0.0-rc.1",
+    "@moonwitness/types": "^1.0.0-rc.1",
+    "@moonwitness/ui": "file:Z:/repo/mw-design/packages/ui",
     "@tanstack/react-query": "^5.104.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
