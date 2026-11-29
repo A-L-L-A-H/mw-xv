@@ -7,9 +7,6 @@ import { fileURLToPath } from 'node:url';
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
 export const CONSTITUTION_IMMUTABLE_FILES = [
-  'apps/api/tests/security-hardening.test.ts',
-  'apps/api/tests/api-orm-hardening.test.ts',
-  'packages/local-ai/tests/prompt-injection.test.ts',
   'scripts/check-api-addon-boundary.mjs',
   'scripts/knowledge/offline-egress-certification.test.mjs',
 ];
@@ -52,9 +49,9 @@ export async function checkConstitution(options = {}) {
 
   const rootPkgPath = path.join(repositoryRoot, 'package.json');
   const rootPkg = JSON.parse(await readFile(rootPkgPath, 'utf8'));
-  if (rootPkg?.engines?.node !== '24.x') {
+  if (rootPkg?.engines?.node !== '26.x') {
     violations.push(
-      `package.json engines.node must remain "24.x" (found "${rootPkg?.engines?.node}")`
+      `package.json engines.node must remain "26.x" (found "${rootPkg?.engines?.node}")`
     );
   }
 

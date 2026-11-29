@@ -5,7 +5,7 @@
   "description": "MoonWitness admin board: data-driven views rendered from API metadata",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "node ../../scripts/copy-board-public-assets.mjs && next dev -p 5173",
@@ -17,10 +17,10 @@
     "preview": "node ../../scripts/prepare-board-standalone.mjs && node .next/standalone/apps/board/server.js"
   },
   "dependencies": {
-    "@moonwitness/assets": "workspace:*",
-    "@moonwitness/client": "workspace:*",
-    "@moonwitness/types": "workspace:*",
-    "@moonwitness/ui": "workspace:*",
+    "@moonwitness/assets": "file:../../../mw-design/packages/assets",
+    "@moonwitness/client": "file:../../../mw-client",
+    "@moonwitness/types": "file:../../../mw-types",
+    "@moonwitness/ui": "file:../../../mw-design/packages/ui",
     "@tanstack/react-query": "^5.104.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
