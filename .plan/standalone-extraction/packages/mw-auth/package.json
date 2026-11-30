@@ -1,7 +1,0 @@
-{
-  "name": "@moonwitness/auth",
-  "version": "1.0.0",
-  "type": "module",
-  "exports": { ".": "./dist/index.js" },
-  "scripts": { "build": "tsc -p tsconfig.json", "test": "bun test" }
-}
