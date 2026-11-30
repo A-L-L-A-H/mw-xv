@@ -25,7 +25,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@moonwitness/knowledge": "file:../../../mw-knowledge",
+    "@moonwitness/knowledge": "workspace:*",
     "@moonwitness/types": "workspace:*"
   },
   "devDependencies": {

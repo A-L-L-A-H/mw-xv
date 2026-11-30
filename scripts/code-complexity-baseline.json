@@ -442,26 +442,6 @@
       "lines": 414,
       "limit": 400
     },
-    "packages/jobs/src/runtime.ts": {
-      "lines": 877,
-      "limit": 400
-    },
-    "packages/jobs/tests/runtime.test.ts": {
-      "lines": 1049,
-      "limit": 800
-    },
-    "packages/knowledge/src/concept-graph.ts": {
-      "lines": 583,
-      "limit": 400
-    },
-    "packages/knowledge/src/schema-version.ts": {
-      "lines": 863,
-      "limit": 400
-    },
-    "packages/local-ai/src/retrieval.ts": {
-      "lines": 573,
-      "limit": 400
-    },
     "packages/orm-a2a/src/capability-registry.ts": {
       "lines": 404,
       "limit": 400

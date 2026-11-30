@@ -51,9 +51,9 @@ export const KNOWLEDGE_GATE_STEPS = [
     allowPostgresSkipWhenUnset: false,
     maxAllowedSkippedTests: 0,
     commands: [
-      { bin: 'bun', args: ['--filter', '@moonwitness/knowledge', 'build'] },
-      { bin: 'bun', args: ['--filter', '@moonwitness/knowledge', 'typecheck'] },
-      { bin: 'bun', args: ['--filter', '@moonwitness/knowledge', 'test', '--', '--maxWorkers=1'] },
+      { bin: 'bun', args: ['--cwd', '../mw-knowledge', 'run', 'build'] },
+      { bin: 'bun', args: ['--cwd', '../mw-knowledge', 'run', 'typecheck'] },
+      { bin: 'bun', args: ['--cwd', '../mw-knowledge', 'run', 'test', '--', '--maxWorkers=1'] },
     ],
   },
   {
@@ -83,9 +83,9 @@ export const KNOWLEDGE_GATE_STEPS = [
     // 16 conditional matrix branches in prompt-injection.test.ts (it.runIf per LMI-01..13 expectation profile).
     maxAllowedSkippedTests: 16,
     commands: [
-      { bin: 'bun', args: ['--filter', '@moonwitness/local-ai', 'build'] },
-      { bin: 'bun', args: ['--filter', '@moonwitness/local-ai', 'typecheck'] },
-      { bin: 'bun', args: ['--filter', '@moonwitness/local-ai', 'test', '--', '--maxWorkers=1'] },
+      { bin: 'bun', args: ['--cwd', '../mw-local-ai', 'run', 'build'] },
+      { bin: 'bun', args: ['--cwd', '../mw-local-ai', 'run', 'typecheck'] },
+      { bin: 'bun', args: ['--cwd', '../mw-local-ai', 'run', 'test', '--', '--maxWorkers=1'] },
     ],
   },
   {

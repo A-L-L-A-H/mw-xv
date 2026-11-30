@@ -283,7 +283,7 @@ test('grounds a candidate report in the installed store and the real workspace u
     'bun run test:unit:built',
   ]);
   assert.match(candidate.majorImpact.localUsage, /reference "pino"/);
-  assert.match(renderSummary(plan), /Impacted workspaces: packages\/logger/);
+  assert.match(renderSummary(plan), /Impacted workspaces: .*mw-logger/);
 });
 
 test('maps API, Board, UI and workflow dependents onto the lanes that must re-verify a major', () => {

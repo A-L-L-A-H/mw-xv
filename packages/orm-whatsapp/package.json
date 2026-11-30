@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@fastify/multipart": "^9.4.0",
-    "@moonwitness/jobs": "file:../../../mw-jobs",
+    "@moonwitness/jobs": "workspace:*",
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
     "@moonwitness/orm-notification": "workspace:*",

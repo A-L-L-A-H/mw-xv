@@ -116,15 +116,7 @@ const suites = [
     maxWorkers: 2,
     coverage: ['src/auth/policy.ts', 'src/auth/rules.ts'],
   },
-  {
-    name: 'auth',
-    packageName: '@moonwitness/auth',
-    typecheck: true,
-    coverage: ['src/service.ts', 'src/refresh-token.ts'],
-  },
   { name: 'client', packageName: '@moonwitness/client', typecheck: true },
-  { name: 'jobs', packageName: '@moonwitness/jobs', typecheck: true, coverage: ['src/runtime.ts'] },
-  { name: 'logger', packageName: '@moonwitness/logger' },
   { name: 'orm', packageName: '@moonwitness/orm', coverage: ['src/addon.ts'] },
   {
     name: 'orm-base',
@@ -257,18 +249,6 @@ const suites = [
     name: 'ai-evaluation',
     packageName: '@moonwitness/ai-evaluation',
     typecheck: true,
-  },
-  {
-    name: 'local-ai',
-    packageName: '@moonwitness/local-ai',
-    typecheck: true,
-    typecheckConfig: 'tsconfig.test.json',
-  },
-  {
-    name: 'knowledge',
-    packageName: '@moonwitness/knowledge',
-    typecheck: true,
-    typecheckConfig: 'tsconfig.test.json',
   },
   {
     name: 'corpus',

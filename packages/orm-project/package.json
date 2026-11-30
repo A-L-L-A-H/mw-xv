@@ -29,7 +29,7 @@
     "objection": "^3.1.5"
   },
   "devDependencies": {
-    "@moonwitness/jobs": "file:../../../mw-jobs",
+    "@moonwitness/jobs": "workspace:*",
     "@vitest/coverage-v8": "5.0.3",
     "better-sqlite3": "^13.0.3",
     "knex": "^3.3.0",

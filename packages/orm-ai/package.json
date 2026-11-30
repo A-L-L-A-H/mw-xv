@@ -21,7 +21,7 @@
   "dependencies": {
     "@moonwitness/ai-evaluation": "workspace:*",
     "@moonwitness/ai-runtime": "workspace:*",
-    "@moonwitness/jobs": "file:../../../mw-jobs",
+    "@moonwitness/jobs": "workspace:*",
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
     "@moonwitness/orm-organization": "workspace:*",

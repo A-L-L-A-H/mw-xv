@@ -27,7 +27,7 @@
     "objection": "^3.1.5"
   },
   "devDependencies": {
-    "@moonwitness/jobs": "file:../../../mw-jobs",
+    "@moonwitness/jobs": "workspace:*",
     "@moonwitness/orm-notification": "workspace:*",
     "@moonwitness/orm-project": "workspace:*",
     "@vitest/coverage-v8": "5.0.3",
