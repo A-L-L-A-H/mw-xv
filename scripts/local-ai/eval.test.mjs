@@ -36,7 +36,7 @@ describe('Wave 3 Local AI CLI & evaluation harness', () => {
       reviewRef: 'local-test',
       minRam: 8,
       minVram: null,
-      registry: path.resolve('packages/local-ai/model-registry.json'),
+      registry: path.resolve('../mw-local-ai/model-registry.json'),
       activate: true,
       dryRun: true,
     });

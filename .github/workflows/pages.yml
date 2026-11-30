@@ -199,7 +199,7 @@ jobs:
           printf 'kind=%s\nbase_path=%s\nsource_ref=%s\nchannel=%s\n' "$kind" "$base_path" "$source_ref" "$channel" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -387,7 +387,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile

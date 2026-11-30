@@ -5,7 +5,7 @@ import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 
 const usage = 'Usage: node scripts/knowledge/validate.mjs <dataset-directory> [--json]';
-const validatorUrl = new URL('../../packages/knowledge/dist/src/index.js', import.meta.url);
+const validatorUrl = new URL('../../../mw-knowledge/dist/src/index.js', import.meta.url);
 
 function issue(file, keyword, message, issuePath = '/') {
   return { file, path: issuePath, keyword, message };

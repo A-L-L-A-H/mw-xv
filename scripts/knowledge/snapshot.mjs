@@ -11,7 +11,7 @@ export async function main(args) {
   }
   try {
     const { createKnowledgeSnapshot } = await import(
-      new URL('../../packages/knowledge/dist/src/index.js', import.meta.url).href
+      new URL('../../../mw-knowledge/dist/src/index.js', import.meta.url).href
     );
     const report = await validateKnowledgeDataset(args[0], { includeData: true });
     if (!report.valid || !report.dataset) {

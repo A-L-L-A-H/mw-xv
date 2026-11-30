@@ -8,7 +8,7 @@ import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
 
 const fixture = fileURLToPath(
-  new URL('../../packages/knowledge/tests/fixtures/validator-dataset/', import.meta.url)
+  new URL('../../../mw-knowledge/tests/fixtures/validator-dataset/', import.meta.url)
 );
 const cli = fileURLToPath(new URL('./snapshot.mjs', import.meta.url));
 

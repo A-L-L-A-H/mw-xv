@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const defaultRegistryPath = path.join(repositoryRoot, 'packages/local-ai/model-registry.json');
+const defaultRegistryPath = path.resolve(repositoryRoot, '../mw-local-ai/model-registry.json');
 
 function parseCliArgs(argv) {
   const options = {
@@ -61,7 +61,7 @@ async function computeFileDigest(filePath) {
 }
 
 /**
- * Registers or previews a local GGUF artifact inside packages/local-ai/model-registry.json
+ * Registers or previews a local GGUF artifact inside ../mw-local-ai/model-registry.json
  * while validating offline registry and outside-worktree storage invariants.
  */
 export async function registerLocalModel(options) {
@@ -82,7 +82,7 @@ export async function registerLocalModel(options) {
 
   const digest = await computeFileDigest(resolvedFile);
   const localAi = await import(
-    pathToFileURL(path.join(repositoryRoot, 'packages/local-ai/dist/index.js')).href
+    pathToFileURL(path.resolve(repositoryRoot, '../mw-local-ai/dist/index.js')).href
   );
 
   const existingText = await readFile(options.registry, 'utf8');

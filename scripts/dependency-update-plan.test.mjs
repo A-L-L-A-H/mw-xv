@@ -263,7 +263,7 @@ test('grounds a candidate report in the installed store and the real workspace u
         dependencyType: 'dependencies',
         isDeprecated: false,
         dependentPackages: [
-          { name: '@moonwitness/logger', location: resolve(workspaceRoot, 'packages/logger') },
+          { name: '@moonwitness/logger', location: resolve(workspaceRoot, '../../../mw-logger') },
         ],
       },
     },
@@ -274,7 +274,7 @@ test('grounds a candidate report in the installed store and the real workspace u
 
   assert.equal(candidate.releaseNotes, 'https://github.com/pinojs/pino');
   assert.equal(candidate.releaseNotesSource, 'installed-manifest');
-  assert.deepEqual(candidate.impactedWorkspaces, ['packages/logger']);
+  assert.deepEqual(candidate.impactedWorkspaces, ['../../../mw-logger']);
   assert.equal(candidate.localUsage.kind, 'local-import-scan');
   assert.ok(candidate.localUsage.referencingFiles > 0);
   assert.ok(candidate.localUsage.specifiers.includes('pino'));
