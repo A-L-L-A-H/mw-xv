@@ -21,6 +21,7 @@
     "test:board-csv": "node --experimental-strip-types --test scripts/board/csv-export.test.mjs",
     "board:ui:check": "node --test scripts/check-board-shared-ui.test.mjs && node scripts/check-board-shared-ui.mjs",
     "desktop:ui:check": "node --test scripts/check-desktop-non-overlap.test.mjs && node scripts/check-desktop-non-overlap.mjs",
+    "ui:check": "bun run board:ui:check && bun run desktop:ui:check && bun run ui:design:check",
     "check:ui-consistency": "node scripts/check-ui-consistency.mjs --strict",
     "check:complexity": "node scripts/check-code-complexity.mjs --strict",
     "ui:design:audit": "node scripts/check-ui-design-system.mjs --strict",
@@ -150,7 +151,8 @@
     "plan:mcp": "node ../../mw-taskos/dist/cli.js mcp",
     "test:unit:built": "bun run test:board-csv && bun run test:addon-conformance",
     "lint:ui": "bun --filter @moonwitness/board lint",
-    "verify": "bun run node:parity --strict && bun run automation:check:secrets && bun run automation:check:action-pins && bun run automation:check:action-tags && bun run ui:check && bun run lint:ui && bun run lint && bun run format:check && bun run typecheck && bun run test:unit:built && bun run test:architecture && bun run architecture:check:built"
+    "verify": "bun run node:parity --strict && bun run automation:check:secrets && bun run automation:check:action-pins && bun run automation:check:action-tags && bun run ui:check && bun run lint:ui && bun run lint && bun run format:check && bun run typecheck && bun run test:unit:built && bun run test:architecture && bun run architecture:check:built",
+    "ui:design:check": "node scripts/check-ui-design-system.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
