@@ -7,7 +7,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { evaluateScanResult, validateExceptions } from '../security-scan-policy.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const knowledgeEntry = new URL('../../packages/knowledge/dist/src/index.js', import.meta.url);
+const knowledgeEntry = new URL('../../../mw-knowledge/dist/src/index.js', import.meta.url);
 const researchEntry = new URL('../../packages/research/dist/index.js', import.meta.url);
 
 const SECRET_PATTERNS = [

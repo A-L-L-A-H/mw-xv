@@ -6,7 +6,7 @@ import test from 'node:test';
 import { URL } from 'node:url';
 
 const requireKnowledgeDependency = createRequire(
-  new URL('../../packages/knowledge/package.json', import.meta.url)
+  new URL('../../../mw-knowledge/package.json', import.meta.url)
 );
 const Ajv2020 = requireKnowledgeDependency('ajv/dist/2020.js').default;
 const addFormats = requireKnowledgeDependency('ajv-formats').default;
@@ -49,7 +49,7 @@ const quranIndex = JSON.parse(
 const sourceArtifactSchema = JSON.parse(
   await readFile(
     new URL(
-      '../../packages/knowledge/schemas/source-artifact-manifest.schema.json',
+      '../../../mw-knowledge/schemas/source-artifact-manifest.schema.json',
       import.meta.url
     ),
     'utf8'

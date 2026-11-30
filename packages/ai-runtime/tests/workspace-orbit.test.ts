@@ -35,9 +35,9 @@ describe('workspace-orbit (M13.12)', () => {
           capabilities: ['worktree.sandbox', 'risk_gate.enforce'],
         },
         {
-          id: 'packages/local-ai',
+          id: '../mw-local-ai',
           name: '@moonwitness/local-ai',
-          path: 'packages/local-ai',
+          path: '../mw-local-ai',
           kind: 'package',
           plane: 'shared_runtime_package',
           status: 'healthy',
@@ -119,9 +119,9 @@ describe('workspace-orbit (M13.12)', () => {
           capabilities: ['orm.define_model'],
         },
         {
-          id: 'packages/local-ai',
+          id: '../mw-local-ai',
           name: '@moonwitness/local-ai',
-          path: 'packages/local-ai',
+          path: '../mw-local-ai',
           kind: 'package',
           plane: 'shared_runtime_package',
           status: 'drifted',

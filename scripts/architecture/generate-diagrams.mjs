@@ -15,14 +15,14 @@ const addonManifestPaths = [
     manifest: 'manifest.ts',
   },
   {
-    entry: 'packages/auth/dist/index.js',
-    sourceRoot: 'packages/auth/src',
+    entry: '../mw-auth/dist/index.js',
+    sourceRoot: '../mw-auth/src',
     manifest: 'manifest.ts',
   },
   {
-    entry: 'packages/jobs/dist/index.js',
+    entry: '../mw-jobs/dist/index.js',
     exportName: 'jobsManifest',
-    sourceRoot: 'packages/jobs/src',
+    sourceRoot: '../mw-jobs/src',
     manifest: 'models.ts',
   },
   {

@@ -261,8 +261,8 @@ export async function collectReferenceMetadata() {
   }
 
   const basePath = path.join(root, 'packages/orm-base/dist/manifest.js');
-  const authPath = path.join(root, 'packages/auth/dist/manifest.js');
-  const jobsPath = path.join(root, 'packages/jobs/dist/models.js');
+  const authPath = path.resolve(root, '../mw-auth/dist/manifest.js');
+  const jobsPath = path.resolve(root, '../mw-jobs/dist/models.js');
   const notificationPath = path.join(root, 'packages/orm-notification/dist/manifest.js');
   const storagePath = path.join(root, 'packages/orm-storage/dist/index.js');
   const workflowPath = path.join(root, 'packages/orm-workflow/dist/manifest.js');
@@ -399,7 +399,7 @@ export async function collectReferenceMetadata() {
 
   const envSourcePaths = [
     ...(await filesUnder('apps/api/src', '.ts')),
-    ...(await filesUnder('packages/jobs/src', '.ts')),
+    ...(await filesUnder('../mw-jobs/src', '.ts')),
     ...(await filesUnder('packages/orm-notification/src', '.ts')),
     ...(await filesUnder('packages/orm-storage/src', '.ts')),
     ...(await filesUnder('packages/orm-workflow/src', '.ts')),

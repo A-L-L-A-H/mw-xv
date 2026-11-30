@@ -19,7 +19,7 @@ test('compatible changes in ordinary app code remain eligible for automatic prom
 test('a patch-labeled auth change requires approval based on the changed path', () => {
   const result = classifyPromotionRisk({
     commits: [commit('b2', 'fix: tighten login checks')],
-    changes: [{ status: 'M', path: 'packages/auth/src/token.ts' }],
+    changes: [{ status: 'M', path: '../mw-auth/src/token.ts' }],
     labels: ['patch'],
   });
 
@@ -28,7 +28,7 @@ test('a patch-labeled auth change requires approval based on the changed path', 
   assert.equal(result.riskTier, 'runtime-data');
   assert.deepEqual(result.reasons, [
     'risk-tier:runtime-data',
-    'sensitive-path:packages/auth/src/token.ts',
+    'sensitive-path:../mw-auth/src/token.ts',
   ]);
 });
 
@@ -136,14 +136,14 @@ test('renames consider both removed and added paths', () => {
       {
         status: 'R',
         previousPath: 'apps/board/src/login.ts',
-        path: 'packages/auth/src/login.ts',
+        path: '../mw-auth/src/login.ts',
       },
     ],
   });
 
   assert.equal(result.requiresApproval, true);
   assert.equal(result.riskTier, 'runtime-data');
-  assert.ok(result.reasons.includes('sensitive-path:packages/auth/src/login.ts'));
+  assert.ok(result.reasons.includes('sensitive-path:../mw-auth/src/login.ts'));
 });
 
 test('a rename out of a sensitive path is still a sensitive promotion', () => {
@@ -152,7 +152,7 @@ test('a rename out of a sensitive path is still a sensitive promotion', () => {
     changes: [
       {
         status: 'R',
-        previousPath: 'packages/auth/src/generated.ts',
+        previousPath: '../mw-auth/src/generated.ts',
         path: 'apps/board/src/generated.ts',
       },
     ],

@@ -319,7 +319,7 @@ export function auditWorkspaceOrbit(
 
     if (
       forbidLocalAiToolCapabilities &&
-      (node.id === 'packages/local-ai' || node.name === '@moonwitness/local-ai')
+      (node.id === '../mw-local-ai' || node.name === '@moonwitness/local-ai')
     ) {
       for (const cap of node.capabilities) {
         if (FORBIDDEN_LOCAL_AI_CAPABILITIES.has(cap)) {
