@@ -4,7 +4,7 @@
   "description": "Restricted witness testimony records and provenance-aware corrections",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -20,8 +20,8 @@
   },
   "dependencies": {
     "@moonwitness/corpus": "workspace:*",
-    "@moonwitness/knowledge": "workspace:*",
-    "@moonwitness/local-ai": "workspace:*",
+    "@moonwitness/knowledge": "file:../../../mw-knowledge",
+    "@moonwitness/local-ai": "file:../../../mw-local-ai",
     "@moonwitness/orm": "workspace:*",
     "@moonwitness/orm-base": "workspace:*",
     "@moonwitness/orm-workflow": "workspace:*",
@@ -30,7 +30,7 @@
     "objection": "^3.1.5"
   },
   "devDependencies": {
-    "@moonwitness/jobs": "workspace:*",
+    "@moonwitness/jobs": "file:../../../mw-jobs",
     "@moonwitness/orm-notification": "workspace:*",
     "@vitest/coverage-v8": "5.0.3",
     "better-sqlite3": "^13.0.3",

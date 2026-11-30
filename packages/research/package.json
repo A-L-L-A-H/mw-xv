@@ -23,7 +23,7 @@
     "test": "tsc -p tsconfig.test.json && vitest run"
   },
   "dependencies": {
-    "@moonwitness/knowledge": "workspace:*",
+    "@moonwitness/knowledge": "file:../../../mw-knowledge",
     "@moonwitness/types": "workspace:*"
   },
   "devDependencies": {

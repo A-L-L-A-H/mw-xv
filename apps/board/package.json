@@ -5,7 +5,7 @@
   "description": "MoonWitness admin board: data-driven views rendered from API metadata",
   "type": "module",
   "engines": {
-    "node": "26.x"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "node ../../scripts/copy-board-public-assets.mjs && next dev -p 5173",
@@ -17,19 +17,19 @@
     "preview": "node ../../scripts/prepare-board-standalone.mjs && node .next/standalone/apps/board/server.js"
   },
   "dependencies": {
-    "@moonwitness/assets": "file:../../../mw-design/packages/assets",
-    "@moonwitness/client": "file:../../../mw-client",
-    "@moonwitness/types": "file:../../../mw-types",
-    "@moonwitness/ui": "file:../../../mw-design/packages/ui",
+    "@moonwitness/assets": "workspace:*",
+    "@moonwitness/client": "workspace:*",
+    "@moonwitness/types": "workspace:*",
+    "@moonwitness/ui": "workspace:*",
     "@tanstack/react-query": "^5.104.0",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "motion": "^13.5.0",
-    "qrcode": "^1.5.4",
     "next": "16.4.6",
+    "qrcode": "^1.5.4",
     "radix-ui": "^1.6.7",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
