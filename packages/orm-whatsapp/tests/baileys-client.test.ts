@@ -358,19 +358,23 @@ describe('@moonwitness/orm-whatsapp Baileys driver & gateway', () => {
     // Switch driver to GoWA and verify fetch delegation
     vi.stubEnv('WHATSAPP_DRIVER', 'gowa');
     vi.stubEnv('WHATSAPP_GATEWAY_URL', 'http://gowa.local');
-    const fetchMock = vi.fn<typeof fetch>(async (input) => {
-      const url = String(input);
-      if (url.endsWith('/statics/test.png')) {
-        return new Response(Uint8Array.from([1, 2, 3]), {
-          status: 200,
-          headers: { 'content-type': 'image/png' },
-        });
-      }
-      return new Response(
-        JSON.stringify({ code: 'SUCCESS', results: { is_connected: true, is_logged_in: true } }),
-        { status: 200, headers: { 'content-type': 'application/json' } }
-      );
-    });
+    const fetchMock = vi.fn<typeof fetch>(
+      Object.assign(async (input: string | URL | Request) => {
+        const url = String(input);
+        if (url.endsWith('/statics/test.png')) {
+          return new Response(Uint8Array.from([1, 2, 3]), {
+            status: 200,
+            headers: { 'content-type': 'image/png' },
+          });
+        }
+        return new Response(
+          JSON.stringify({ code: 'SUCCESS', results: { is_connected: true, is_logged_in: true } }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }, {
+        preconnect: async () => {},
+      })
+    );
     vi.stubGlobal('fetch', fetchMock);
 
     const gowaStatus = await whatsappGatewayRequest<{ is_connected: boolean }>(
