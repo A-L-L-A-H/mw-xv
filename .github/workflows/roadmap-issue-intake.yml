@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   proposal:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 10
     permissions:
       actions: read
