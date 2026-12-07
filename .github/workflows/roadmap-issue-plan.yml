@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   plan:
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 15
     permissions:
       actions: read
@@ -94,7 +94,7 @@ jobs:
       (github.event_name == 'push' && github.ref == 'refs/heads/dev' && needs.plan.outputs.changed_task_ids != '') ||
       (github.event_name == 'workflow_dispatch' && inputs.apply && github.ref == 'refs/heads/dev') ||
       (github.event_name == 'schedule' && github.ref == 'refs/heads/main' && needs.plan.outputs.backfill_task_ids != '')
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 20
     permissions:
       actions: write
