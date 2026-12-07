@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate-social-assets:
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 15
     permissions:
       contents: read
