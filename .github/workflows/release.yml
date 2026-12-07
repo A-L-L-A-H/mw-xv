@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 60
     outputs:
       release_artifact_id: ${{ steps.upload_images.outputs.artifact-id }}
@@ -254,7 +254,7 @@ jobs:
   attest-artifact:
     if: github.ref_type == 'tag'
     needs: verify
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 10
     permissions:
       actions: read
@@ -296,7 +296,7 @@ jobs:
   publish:
     if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_type == 'tag'
     needs: [verify, attest-artifact]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 30
     concurrency:
       group: release-asset-updates
