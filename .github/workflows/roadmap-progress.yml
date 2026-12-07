@@ -14,7 +14,7 @@ permissions:
 jobs:
   report:
     if: github.event_name == 'schedule' || github.ref == 'refs/heads/dev'
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

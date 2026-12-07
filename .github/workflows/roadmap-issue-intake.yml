@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   proposal:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     permissions:
       actions: read

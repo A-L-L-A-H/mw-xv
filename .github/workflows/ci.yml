@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   secret-scan:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -70,7 +70,7 @@ jobs:
           retention-days: 7
 
   static-analysis:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       actions: read
@@ -96,7 +96,7 @@ jobs:
           category: /language:${{ matrix.language }}
 
   dependency-audit:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 20
     permissions:
       contents: read
@@ -116,7 +116,7 @@ jobs:
         run: echo "Skipping registry signature verification (no Bun equivalent)"
 
   quality-and-build:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -242,7 +242,7 @@ jobs:
           done
 
   unit-tests:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -271,7 +271,7 @@ jobs:
           bun run automation:check:roadmap
 
   knowledge-gate:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -293,7 +293,7 @@ jobs:
         run: node scripts/knowledge/run-k-gate.mjs --json
 
   postgres-integration:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -333,7 +333,7 @@ jobs:
           node scripts/knowledge/run-k-gate.mjs --json
 
   dx-test:
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -360,7 +360,7 @@ jobs:
     # resolved auto-heal issue. Skipping the job on green would leave open
     # auto-heal issues unclosed forever.
     if: always() && !cancelled()
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     concurrency:
       group: gate-failure-triage
@@ -481,7 +481,7 @@ jobs:
     name: ci-gate
     needs: [secret-scan, static-analysis, dependency-audit, quality-and-build, unit-tests, knowledge-gate, postgres-integration, dx-test]
     if: always()
-    runs-on: [self-hosted, Linux, X64, default]
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     permissions:
       contents: read
