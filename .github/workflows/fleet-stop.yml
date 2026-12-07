@@ -40,7 +40,7 @@ jobs:
   apply:
     name: fleet-break-glass
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 15
     concurrency:
       group: fleet-break-glass
