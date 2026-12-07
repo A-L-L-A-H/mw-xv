@@ -5,7 +5,7 @@ import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
 
 const requireKnowledgeDependency = createRequire(
-  new URL('../../packages/knowledge/package.json', import.meta.url)
+  new URL('../../../mw-knowledge/package.json', import.meta.url)
 );
 const Ajv2020 = requireKnowledgeDependency('ajv/dist/2020.js').default;
 const addFormats = requireKnowledgeDependency('ajv-formats').default;

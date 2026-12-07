@@ -3,7 +3,7 @@ services:
     build:
       context: https://github.com/connorhpbrn/creed.git#e9b096d6d68fef6df336338bc9965a94ab62f75e
       dockerfile_inline: |
-        FROM node:20-alpine AS builder
+        FROM node:26-alpine AS builder
         WORKDIR /app
         COPY package.json package-lock.json ./
         RUN npm ci
@@ -22,7 +22,7 @@ services:
             NEXT_PUBLIC_GITHUB_URL=$NEXT_PUBLIC_GITHUB_URL
         RUN npm run build
 
-        FROM node:20-alpine AS runner
+        FROM node:26-alpine AS runner
         WORKDIR /app
         ENV NODE_ENV=production
         COPY --from=builder /app/public ./public

@@ -5,7 +5,7 @@
   "description": "R&D addon for MoonWitness ORM (research programs, hypotheses, experiments, protocols, instruments, reagents, samples, publications, patents, IPR)",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

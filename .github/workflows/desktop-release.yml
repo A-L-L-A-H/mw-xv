@@ -43,7 +43,7 @@ jobs:
 
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
 
       - name: Install frozen workspace dependencies
@@ -184,7 +184,7 @@ jobs:
     if: >-
       github.event_name == 'release' ||
       (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     permissions:
       contents: write

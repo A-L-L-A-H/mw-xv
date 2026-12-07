@@ -27,7 +27,7 @@ concurrency:
 jobs:
   prepare:
     if: github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 45
     permissions:
       contents: write
@@ -59,7 +59,7 @@ jobs:
           persist-credentials: true
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile

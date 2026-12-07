@@ -25,7 +25,7 @@ jobs:
   change-detection:
     name: Detect documentation changes
     if: github.event_name == 'push' && github.ref_type == 'branch'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     outputs:
       docs: ${{ steps.filter.outputs.docs }}
       docs_only: ${{ steps.classification.outputs.docs_only }}
@@ -93,7 +93,7 @@ jobs:
       selected_ref: ${{ steps.site.outputs.source_ref }}
     needs: change-detection
     if: always() && (needs.change-detection.result == 'skipped' || needs.change-detection.outputs.docs == 'true')
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -199,7 +199,7 @@ jobs:
           printf 'kind=%s\nbase_path=%s\nsource_ref=%s\nchannel=%s\n' "$kind" "$base_path" "$source_ref" "$channel" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -331,7 +331,7 @@ jobs:
     name: Store immutable docs release asset
     needs: build
     if: needs.build.result == 'success' && needs.build.outputs.site_kind == 'stable'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     concurrency:
       group: release-asset-updates
@@ -370,7 +370,7 @@ jobs:
     name: Compose versioned Pages site
     needs: [build, store-versioned-docs]
     if: always() && needs.build.result == 'success' && (needs.store-versioned-docs.result == 'success' || needs.store-versioned-docs.result == 'skipped') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     concurrency:
       group: pages-site-compose
@@ -387,7 +387,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -430,7 +430,7 @@ jobs:
     name: Publish trusted documentation
     needs: [change-detection, build, store-versioned-docs, compose-site]
     if: always() && needs.build.result == 'success' && needs.compose-site.result == 'success' && (needs.store-versioned-docs.result == 'success' || needs.store-versioned-docs.result == 'skipped') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     concurrency:
       group: pages-site-deployment
@@ -451,7 +451,7 @@ jobs:
     name: Report documentation publication failure
     if: always() && needs.build.outputs.source_sha != '' && (needs.build.result == 'failure' || needs.store-versioned-docs.result == 'failure' || needs.compose-site.result == 'failure' || needs.deploy.result == 'failure') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
     needs: [change-detection, build, store-versioned-docs, compose-site, deploy]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-documentation
@@ -479,7 +479,7 @@ jobs:
     name: Resolve recovered documentation publication incident
     if: always() && needs.build.result == 'success' && needs.compose-site.result == 'success' && needs.deploy.result == 'success' && (needs.store-versioned-docs.result == 'success' || needs.store-versioned-docs.result == 'skipped') && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
     needs: [change-detection, build, store-versioned-docs, compose-site, deploy]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 5
     concurrency:
       group: maintenance-incident-documentation

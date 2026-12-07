@@ -6,8 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertAddonDefaultDataPolicy, installAddons } from '../../packages/orm/dist/index.js';
 import * as base from '../../packages/orm-base/dist/index.js';
-import * as auth from '../../packages/auth/dist/index.js';
-import * as jobs from '../../packages/jobs/dist/index.js';
+import * as auth from '../../../mw-auth/dist/index.js';
+import * as jobs from '../../../mw-jobs/dist/index.js';
 import * as notification from '../../packages/orm-notification/dist/index.js';
 import * as organization from '../../packages/orm-organization/dist/index.js';
 import * as project from '../../packages/orm-project/dist/index.js';
@@ -31,8 +31,8 @@ const knex = requireFromApi('knex');
 
 const addonPackages = [
   { directory: 'orm-base', module: base, manifest: base.manifest },
-  { directory: 'auth', module: auth, manifest: auth.manifest },
-  { directory: 'jobs', module: jobs, manifest: jobs.jobsManifest },
+  { directory: 'auth', packageRoot: path.resolve(root, '../mw-auth'), module: auth, manifest: auth.manifest },
+  { directory: 'jobs', packageRoot: path.resolve(root, '../mw-jobs'), module: jobs, manifest: jobs.jobsManifest },
   { directory: 'orm-notification', module: notification, manifest: notification.manifest },
   { directory: 'orm-organization', module: organization, manifest: organization.manifest },
   { directory: 'orm-project', module: project, manifest: project.manifest },
@@ -67,9 +67,9 @@ describe('workspace addon conformance', () => {
       }
     }
 
-    for (const { directory, manifest: addon } of addonPackages) {
+    for (const { directory, packageRoot, manifest: addon } of addonPackages) {
       const packageJson = JSON.parse(
-        await readFile(path.join(root, 'packages', directory, 'package.json'), 'utf8')
+        await readFile(path.join(packageRoot ?? path.join(root, 'packages', directory), 'package.json'), 'utf8')
       );
       assert.equal(
         typeof packageJson.scripts?.build,

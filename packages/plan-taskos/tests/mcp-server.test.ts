@@ -16,7 +16,7 @@ const CLI_PATH = join(__dirname, "..", "dist", "cli.js");
 const PROTOCOL_VERSION = "2024-11-05";
 
 function git(repo: string, ...args: string[]): void {
-  const result = spawnSync("git", args, { cwd: repo, encoding: "utf8", windowsHide: true });
+  const result = spawnSync("git", ["-c", "core.hooksPath=/dev/null", ...args], { cwd: repo, encoding: "utf8", windowsHide: true });
   if (result.status !== 0) {
     throw new Error(`git ${args.join(" ")} failed: ${result.stderr}`);
   }

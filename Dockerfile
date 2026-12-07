@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends python3 make g++ curl unzip ca-certificates \
@@ -90,7 +90,7 @@ RUN mkdir -p /deploy/api/node_modules/@moonwitness \
        done \
     && node scripts/prepare-api-runtime-assets.mjs /deploy/api
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:26-bookworm-slim AS runtime
 ENV NODE_ENV=production \
     API_HOST=0.0.0.0 \
     API_PORT=3000 \
@@ -119,7 +119,7 @@ ENV BOARD_API_TARGET=http://api:3000 \
 RUN bun --filter @moonwitness/board build \
     && bun run board:budget
 
-FROM node:24-bookworm-slim AS board-runtime
+FROM node:26-bookworm-slim AS board-runtime
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=8080
 WORKDIR /app
 COPY --from=board-build --chown=node:node /workspace/apps/board/.next/standalone ./

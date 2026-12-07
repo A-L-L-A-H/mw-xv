@@ -122,7 +122,7 @@ Panduan langkah demi langkah, termasuk tes PostgreSQL terisolasi, ada di
 |------|---------|-------|
 | **W9-001** | Moon City scene definition disetujui | [Scene JSON](packages/assets/scenes/moon-city-scene.json) |
 | **W9-002** | Homepage hero vertical slice immersif | [home-hero-art.tsx](apps/board/src/components/home/home-hero-art.tsx) |
-| **W9-003** | Cinematic transitions siap | [SceneLab.tsx](apps/ui-catalog/src/SceneLab.tsx) |
+| **W9-003** | Cinematic transitions siap | `SceneLab.tsx (apps/ui-catalog/src/SceneLab.tsx)` |
 | **W9-004** | Route-gap decision terdokumentasi | [evidence](docs/bundles/visual-universe-pack/evidence/W9-001-W9-004-hero-route-blockers.md) |
 | **W9-005** | Crew integration & idle animation | [crew-01](packages/assets/source/world/characters/character-registry.json) |
 | **W9-006** ✅ | **Operational Board visual gate — 42/42 lulus** | [Matrix run](docs/bundles/visual-universe-pack/evidence/W9-005-W9-006-operational-coverage.md) |
@@ -162,7 +162,7 @@ Helper TypeScript tersedia melalui `@moonwitness/agent-observability/instrumenta
 
 ### Qoder CLI
 
-Konfigurasi project [`.qoder/settings.json`](.qoder/settings.json) mengirim hook HTTP Qoder ke
+Konfigurasi project `.qoder/settings.json` mengirim hook HTTP Qoder ke
 `POST /v1/qoder` pada API. Ekspor `OBSERVABILITY_INGEST_TOKEN` ke proses Qoder agar interpolasi header
 `Authorization` bekerja. Satu prompt menjadi satu trace dengan child span untuk tool call dan
 subagent; kegagalan tool/turn juga muncul sebagai error span dan log.

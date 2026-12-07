@@ -181,7 +181,7 @@ export function assertContainerSecurity(spec: SandboxContainerSpec, inspect: Doc
 }
 
 class ExecStreamDecoder {
-  private pending = Buffer.alloc(0);
+  private pending: Buffer<ArrayBuffer> = Buffer.alloc(0);
   private stdoutBytes = 0;
   private stderrBytes = 0;
   readonly stdout: Buffer[] = [];
@@ -194,7 +194,7 @@ class ExecStreamDecoder {
   }
 
   push(chunk: Buffer): void {
-    this.pending = this.pending.length === 0 ? chunk : Buffer.concat([this.pending, chunk]);
+    this.pending = this.pending.length === 0 ? Buffer.from(chunk) : Buffer.concat([this.pending, chunk]);
     while (this.pending.length >= 8) {
       const stream = this.pending[0];
       const length = this.pending.readUInt32BE(4);

@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   secret-scan:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -70,7 +70,7 @@ jobs:
           retention-days: 7
 
   static-analysis:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       actions: read
@@ -79,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [javascript-typescript, go]
+        language: [javascript-typescript]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -96,7 +96,7 @@ jobs:
           category: /language:${{ matrix.language }}
 
   dependency-audit:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 20
     permissions:
       contents: read
@@ -106,7 +106,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -116,7 +116,7 @@ jobs:
         run: echo "Skipping registry signature verification (no Bun equivalent)"
 
   quality-and-build:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -126,7 +126,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -203,8 +203,6 @@ jobs:
           bun run docs:check:built
           bun --filter @moonwitness/board typecheck
           bun run board:budget
-          bun run test:ui-budget
-          bun run test:ui-catalog
           git diff --exit-code -- \
             README.md \
             docs/guide/reference/generated-api.md \
@@ -244,7 +242,7 @@ jobs:
           done
 
   unit-tests:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -254,7 +252,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -273,7 +271,7 @@ jobs:
           bun run automation:check:roadmap
 
   knowledge-gate:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -283,7 +281,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -295,7 +293,7 @@ jobs:
         run: node scripts/knowledge/run-k-gate.mjs --json
 
   postgres-integration:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     permissions:
       contents: read
@@ -323,7 +321,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -335,7 +333,7 @@ jobs:
           node scripts/knowledge/run-k-gate.mjs --json
 
   dx-test:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -345,7 +343,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
       - name: Install frozen workspace dependencies
         run: bun install --frozen-lockfile
@@ -362,7 +360,7 @@ jobs:
     # resolved auto-heal issue. Skipping the job on green would leave open
     # auto-heal issues unclosed forever.
     if: always() && !cancelled()
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     concurrency:
       group: gate-failure-triage
@@ -483,7 +481,7 @@ jobs:
     name: ci-gate
     needs: [secret-scan, static-analysis, dependency-audit, quality-and-build, unit-tests, knowledge-gate, postgres-integration, dx-test]
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 10
     permissions:
       contents: read

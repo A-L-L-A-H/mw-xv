@@ -102,7 +102,7 @@ test('keeps frozen dependency installation visible after toolchain setup', () =>
       [
         '      - uses: ./.github/actions/setup-pnpm',
         '        with:',
-        "          node-version: '24'",
+        "          node-version: '26'",
         "          pnpm-version: '11.17.0'",
         '      - name: Install frozen workspace dependencies',
         '        run: pnpm install --frozen-lockfile --no-runtime',
@@ -232,27 +232,27 @@ test('requires every workflow and image Node pin to match the root engines major
     {
       path: '.github/workflows/ci.yml',
       content: [
-        "          node-version: '24'",
+        "          node-version: '26'",
         '          node-version: ${{ inputs.node-version }}',
       ].join('\n'),
     },
     {
       path: 'Dockerfile',
-      content: ['FROM node:24-bookworm-slim AS build', 'FROM node:24.11.0-slim AS runtime'].join(
+      content: ['FROM node:26-bookworm-slim AS build', 'FROM node:26.11.0-slim AS runtime'].join(
         '\n'
       ),
     },
   ];
-  assert.deepEqual(findNodeVersionDrift(matching, '24.x'), []);
+  assert.deepEqual(findNodeVersionDrift(matching, '26.x'), []);
   const drift = findNodeVersionDrift(
     [
       { path: '.github/workflows/ci.yml', content: "          node-version: '20'" },
       { path: 'Dockerfile', content: 'FROM node:lts AS build' },
     ],
-    '24.x'
+    '26.x'
   );
   assert.equal(drift.length, 2);
-  assert.match(drift[0].reason, /Node 24\.x line pinned by the root engines field/);
+  assert.match(drift[0].reason, /Node 26\.x line pinned by the root engines field/);
   assert.equal(drift[1].reference, 'lts');
 });
 

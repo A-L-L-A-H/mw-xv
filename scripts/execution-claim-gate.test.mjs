@@ -28,7 +28,7 @@ const presentation = {
   fencingToken: 4,
   fleetEpoch: 2,
   leaseExpiresAtMs: now + 60_000,
-  pathScope: ['packages/jobs/src', 'scripts/fleet-state.mjs'],
+  pathScope: ['../mw-jobs/src', 'scripts/fleet-state.mjs'],
 };
 const authoritative = {
   claimId: 'claim-1',
@@ -39,38 +39,38 @@ const authoritative = {
   fencingToken: 4,
   fleetEpoch: 2,
   paused: false,
-  pathScope: ['packages/jobs', 'scripts/'],
+  pathScope: ['../mw-jobs', 'scripts/'],
 };
 
 test('normalizes prefixes and rejects traversal or escape attempts', () => {
-  assert.deepEqual(normalizePathScope(['./packages//jobs/', 'packages/jobs', 'scripts']), [
-    'packages/jobs',
+  assert.deepEqual(normalizePathScope(['./packages//jobs/', '../mw-jobs', 'scripts']), [
+    '../mw-jobs',
     'scripts',
   ]);
   for (const bad of ['/abs', '..', 'a/../b', 'a\\b', '', null, 'a\0b']) {
     assert.throws(() => normalizePathScope([bad]), undefined, `must reject ${String(bad)}`);
   }
-  assert.equal(pathInScope('packages/jobs/src/models.ts', ['packages/jobs']), true);
-  assert.equal(pathInScope('packages/jobs-other/x.ts', ['packages/jobs']), false);
+  assert.equal(pathInScope('../mw-jobs/src/models.ts', ['../mw-jobs']), true);
+  assert.equal(pathInScope('../mw-jobs-other/x.ts', ['../mw-jobs']), false);
   assert.equal(pathInScope('../outside', ['packages']), false);
 });
 
 test('detects diff escapes, including renames and deletes outside scope', () => {
   assert.equal(
-    detectScopeViolation(['packages/jobs/src/a.ts', 'packages/jobs/src/b.ts'], ['packages/jobs']),
+    detectScopeViolation(['../mw-jobs/src/a.ts', '../mw-jobs/src/b.ts'], ['../mw-jobs']),
     null
   );
   assert.equal(
-    detectScopeViolation(['packages/jobs/a.ts', 'apps/board/x.tsx'], ['packages/jobs']),
+    detectScopeViolation(['../mw-jobs/a.ts', 'apps/board/x.tsx'], ['../mw-jobs']),
     'apps/board/x.tsx'
   );
-  assert.equal(detectScopeViolation(null, ['packages/jobs']), '(missing diff)');
-  assert.equal(scopesOverlap(['packages/jobs'], ['packages']), true);
-  assert.equal(scopesOverlap(['packages/jobs'], ['apps/board']), false);
+  assert.equal(detectScopeViolation(null, ['../mw-jobs']), '(missing diff)');
+  assert.equal(scopesOverlap(['../mw-jobs'], ['packages']), true);
+  assert.equal(scopesOverlap(['../mw-jobs'], ['apps/board']), false);
 });
 
 test('workspace lock is deterministic and rejects overlapping prefixes', () => {
-  const requested = { claimId: 'claim-b', pathScope: ['packages/jobs'] };
+  const requested = { claimId: 'claim-b', pathScope: ['../mw-jobs'] };
   assert.equal(resolvePathLock([], requested).granted, true);
   const conflict = resolvePathLock(
     [
@@ -184,7 +184,7 @@ test('commit trailers are bound to the claim and diff is rechecked before merge'
     'task-id': 'MW-123',
   });
   assert.equal(
-    verifyClaimedDiff(['packages/jobs/src/a.ts'], presentation, authoritative, now).allowed,
+    verifyClaimedDiff(['../mw-jobs/src/a.ts'], presentation, authoritative, now).allowed,
     true
   );
   assert.match(

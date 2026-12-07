@@ -9,7 +9,7 @@ import {
 } from './roadmap-index.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const require = createRequire(new URL('../../packages/knowledge/package.json', import.meta.url));
+const require = createRequire(new URL('../../../mw-knowledge/package.json', import.meta.url));
 const Ajv = require('ajv');
 const addFormats = require('ajv-formats');
 
