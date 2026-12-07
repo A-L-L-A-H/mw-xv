@@ -45,7 +45,7 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository)
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -200,7 +200,7 @@ jobs:
     name: prepare-release
     needs: decide
     if: needs.decide.outputs.action == 'prepare'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 10
     permissions:
       actions: write
@@ -230,7 +230,7 @@ jobs:
     name: tag-and-publish-rc
     needs: decide
     if: needs.decide.outputs.action == 'release' && needs.decide.outputs.confirm_stable == ''
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 10
     permissions:
       contents: write
@@ -279,7 +279,7 @@ jobs:
     name: tag-and-publish-stable
     needs: decide
     if: needs.decide.outputs.action == 'release' && needs.decide.outputs.confirm_stable != ''
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 10
     environment: release
     permissions:
