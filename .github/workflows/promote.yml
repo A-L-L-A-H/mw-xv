@@ -20,7 +20,7 @@ concurrency:
 jobs:
   promote:
     if: github.ref == 'refs/heads/dev'
-    runs-on: [self-hosted, linux, x64, default]
+    runs-on: [self-hosted, Linux, X64, default]
     timeout-minutes: 55
     permissions:
       actions: write
