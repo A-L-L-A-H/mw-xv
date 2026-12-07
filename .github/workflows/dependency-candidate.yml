@@ -22,7 +22,7 @@ permissions:
 jobs:
   validate:
     if: github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 45
     permissions:
       contents: read
@@ -75,7 +75,7 @@ jobs:
   publish:
     needs: [validate]
     if: github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 15
     permissions:
       contents: write
@@ -109,7 +109,7 @@ jobs:
   dispatch:
     needs: [validate, publish]
     if: github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, default]
     timeout-minutes: 10
     permissions:
       actions: write
