@@ -35,7 +35,7 @@ env:
 jobs:
   build-and-deploy:
     name: Build and Deploy to Cloudflare Pages
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, X64, default]
     timeout-minutes: 30
     environment:
       name: ${{ github.event.inputs.environment || (github.ref == 'refs/heads/main' && 'production' || 'preview') }}
@@ -51,7 +51,7 @@ jobs:
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
         with:
-          node-version: '24'
+          node-version: '26'
           bun-version: '1.4.5'
 
       - name: Install frozen workspace dependencies

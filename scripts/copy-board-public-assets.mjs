@@ -4,7 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = path.join(root, 'packages/assets');
+const packageRoot = path.resolve(root, '../mw-design/packages');
+const source = existsSync(path.join(packageRoot, 'assets/brand/favicon.svg'))
+  ? path.join(packageRoot, 'assets')
+  : path.join(root, 'packages/assets');
 const target = path.join(root, 'apps/board/public');
 const publicAssetDirectories = [
   'brand',

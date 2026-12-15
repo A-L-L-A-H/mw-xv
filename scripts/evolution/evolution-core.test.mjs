@@ -28,7 +28,7 @@ describe('Wave 4 Autonomous Self-Evolving Core', () => {
 
     await mkdir(path.join(dir, 'evolution'), { recursive: true });
     await mkdir(path.join(dir, 'scripts'), { recursive: true });
-    await mkdir(path.join(dir, 'packages/local-ai/tests'), { recursive: true });
+    await mkdir(path.join(dir, '../mw-local-ai/tests'), { recursive: true });
 
     await writeFile(path.join(dir, 'package.json'), JSON.stringify({ engines: { node: '24.x' } }));
     await writeFile(
@@ -36,7 +36,7 @@ describe('Wave 4 Autonomous Self-Evolving Core', () => {
       'const LEGACY_MODEL_ALLOWLIST = new Set();\nconst LEGACY_ADDON_ALLOWLIST = new Set();\n'
     );
     await writeFile(path.join(dir, 'evolution/PAUSE'), '');
-    await writeFile(path.join(dir, 'packages/local-ai/tests/prompt-injection.test.ts'), 'test\n');
+    await writeFile(path.join(dir, '../mw-local-ai/tests/prompt-injection.test.ts'), 'test\n');
 
     execFileSync('git', ['init'], { cwd: dir });
     execFileSync('git', ['config', 'user.email', 'test@example.invalid'], { cwd: dir });
@@ -44,7 +44,7 @@ describe('Wave 4 Autonomous Self-Evolving Core', () => {
     execFileSync('git', ['add', '.'], { cwd: dir });
     execFileSync('git', ['commit', '-m', 'init'], { cwd: dir });
     await writeFile(
-      path.join(dir, 'packages/local-ai/tests/prompt-injection.test.ts'),
+      path.join(dir, '../mw-local-ai/tests/prompt-injection.test.ts'),
       'tampered\n'
     );
 

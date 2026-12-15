@@ -19,7 +19,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@moonwitness/ui/*": ["../../../mw-design/packages/ui/dist/*"],
+      "@moonwitness/ui": ["../../../mw-design/packages/ui/dist"],
+      "@moonwitness/assets": ["../../../mw-design/packages/assets/dist"],
+      "@moonwitness/client": ["../../../mw-client/dist"],
+      "@moonwitness/types": ["../../../mw-types/dist"]
     }
   },
   "include": [

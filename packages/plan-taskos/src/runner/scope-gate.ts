@@ -62,11 +62,11 @@ export async function inspectChangedFiles(
   const gitRunner = options?.gitRunner;
 
   if (gitRunner) {
-    const result = await gitRunner("git status --porcelain", repoRoot);
+    const result = await gitRunner("git status --porcelain -uall", repoRoot);
     return parseGitStatus(result.stdout);
   }
 
-  const output = execSync("git status --porcelain", {
+  const output = execSync("git status --porcelain -uall", {
     cwd: repoRoot,
     encoding: "utf8",
     maxBuffer: 1024 * 1024,
@@ -145,7 +145,7 @@ export async function executeVerifyCommands(
 ): Promise<VerifyCommandResult[]> {
   const cwd = options.cwd ?? process.cwd();
   const isWindows = process.platform === "win32";
-  const shell = options.shell ?? (isWindows ? "powershell.exe" : "/bin/sh");
+  const shell = options.shell ?? (isWindows ? "cmd.exe" : "/bin/sh");
   const runner = options.runner;
 
   const results: VerifyCommandResult[] = [];
@@ -162,10 +162,23 @@ export async function executeVerifyCommands(
       stderr = result.stderr;
       exitCode = result.exitCode;
     } else {
+      // On Windows, `node -e "<script>"` scripts contain shell-reserved
+      // characters (`||`, `&&`, parens, brackets). Running them through a
+      // shell (cmd.exe or powershell) mangles the inline script. Detect them
+      // and invoke node directly (CreateProcess) with the script wrapped in
+      // double quotes, bypassing shell tokenization entirely.
+      let effectiveShell = shell;
+      let effectiveCmd = cmd;
+      const nodeE = /^node\s+-e\s+/.exec(cmd);
+      if (isWindows && nodeE) {
+        const script = cmd.slice(nodeE[0].length);
+        effectiveShell = false as unknown as string;
+        effectiveCmd = `node -e "${script}"`;
+      }
       try {
-        const output = execSync(cmd, {
+        const output = execSync(effectiveCmd, {
           cwd,
-          shell,
+          shell: effectiveShell,
           timeout: timeoutSec * 1000,
           maxBuffer: 1024 * 1024,
           encoding: "utf8",

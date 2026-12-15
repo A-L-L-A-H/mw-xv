@@ -24,10 +24,11 @@ export interface PlanTelemetrySinkOptions {
   readonly meterName?: string;
 }
 
-export interface OtelPlanTelemetrySink extends PlanTelemetrySink {
+export type OtelPlanTelemetrySink = PlanTelemetrySink & {
   readonly tracer: Tracer;
   readonly meter: Meter;
-}
+  readonly emit: (event: PlanLifecycleEvent) => void;
+};
 
 const SPAN_NAMES: Readonly<Record<PlanLifecycleEvent['name'], string>> = {
   'task.claimed': 'plan.task.claimed',
@@ -97,31 +98,29 @@ export function createOtelPlanTelemetrySink(
     description: 'Plan-TaskOS retry escalations',
   });
 
-  return {
-    tracer,
-    meter,
-    emit(event: PlanLifecycleEvent): void {
-      const attributes = spanAttributes(event);
-      const span = tracer.startSpan(SPAN_NAMES[event.name], {
-        attributes,
-        startTime: new Date(event.timestamp),
-      });
-      switch (event.name) {
-        case 'task.verified': {
-          const durationRaw = event.attributes?.['duration_ms'];
-          if (typeof durationRaw === 'number' && Number.isFinite(durationRaw)) {
-            duration.record(durationRaw, attributes);
-          }
-          completions.add(1, attributes);
-          break;
+  function emit(event: PlanLifecycleEvent): void {
+    const attributes = spanAttributes(event);
+    const span = tracer.startSpan(SPAN_NAMES[event.name], {
+      attributes,
+      startTime: new Date(event.timestamp),
+    });
+    switch (event.name) {
+      case 'task.verified': {
+        const durationRaw = event.attributes?.['duration_ms'];
+        if (typeof durationRaw === 'number' && Number.isFinite(durationRaw)) {
+          duration.record(durationRaw, attributes);
         }
-        case 'task.retry_escalated':
-          retries.add(1, attributes);
-          break;
-        default:
-          break;
+        completions.add(1, attributes);
+        break;
       }
-      closeSpan(span, event);
-    },
-  };
+      case 'task.retry_escalated':
+        retries.add(1, attributes);
+        break;
+      default:
+        break;
+    }
+    closeSpan(span, event);
+  }
+
+  return Object.assign(emit, { tracer, meter, emit });
 }

@@ -160,17 +160,17 @@ _\* `0*` indicates 0 direct imports inside `apps/desktop/desktop-web/*`, while t
 
 ### `apps/ui-catalog/src/`
 
-- [`catalog.tsx`](../../../apps/ui-catalog/src/catalog.tsx) (2471L) — `Catalog`, internal `Example`, `Section`, `CatalogSection`, plus lazy mounts of `SceneLab`, `FXLab`, `AssetBrowser`, `AssetDiagnostics`.
-- [`SceneLab.tsx`](../../../apps/ui-catalog/src/SceneLab.tsx) (334L) — `SceneLab` (layered scene, camera, timeline & `SpritePlayer` testbed).
-- [`FXLab.tsx`](../../../apps/ui-catalog/src/FXLab.tsx) (307L) — `FXLab` (`SceneParticles`, `ComicSceneTransition`, `scene-soundscape` testbed).
-- [`AssetBrowser.tsx`](../../../apps/ui-catalog/src/AssetBrowser.tsx) (225L) — `AssetBrowser` (searchable manifest browser with provenance review status).
-- [`AssetDiagnostics.tsx`](../../../apps/ui-catalog/src/AssetDiagnostics.tsx) (58L) — `AssetDiagnostics` (build-time asset health summary).
-- [`asset-review-status.ts`](../../../apps/ui-catalog/src/asset-review-status.ts) (100L) — Review/provenance resolution helpers.
+- ``catalog.tsx` (../../../apps/ui-catalog/src/catalog.tsx)` (2471L) — `Catalog`, internal `Example`, `Section`, `CatalogSection`, plus lazy mounts of `SceneLab`, `FXLab`, `AssetBrowser`, `AssetDiagnostics`.
+- ``SceneLab.tsx` (../../../apps/ui-catalog/src/SceneLab.tsx)` (334L) — `SceneLab` (layered scene, camera, timeline & `SpritePlayer` testbed).
+- ``FXLab.tsx` (../../../apps/ui-catalog/src/FXLab.tsx)` (307L) — `FXLab` (`SceneParticles`, `ComicSceneTransition`, `scene-soundscape` testbed).
+- ``AssetBrowser.tsx` (../../../apps/ui-catalog/src/AssetBrowser.tsx)` (225L) — `AssetBrowser` (searchable manifest browser with provenance review status).
+- ``AssetDiagnostics.tsx` (../../../apps/ui-catalog/src/AssetDiagnostics.tsx)` (58L) — `AssetDiagnostics` (build-time asset health summary).
+- ``asset-review-status.ts` (../../../apps/ui-catalog/src/asset-review-status.ts)` (100L) — Review/provenance resolution helpers.
 
 ### `apps/docs/src/`
 
-- [`portal.tsx`](../../../apps/docs/src/portal.tsx) (490L) — `DocsApp` (guide navigation, search, roadmap progress, embeds `ui-catalog` iframe/subpath; imports `Button` + `@moonwitness/assets`).
-- [`document-content.tsx`](../../../apps/docs/src/document-content.tsx) (59L) — `MarkdownContent` (`react-markdown` + `remark-gfm` + `rehype-slug`).
+- ``portal.tsx` (../../../apps/docs/src/portal.tsx)` (490L) — `DocsApp` (guide navigation, search, roadmap progress, embeds `ui-catalog` iframe/subpath; imports `Button` + `@moonwitness/assets`).
+- ``document-content.tsx` (../../../apps/docs/src/document-content.tsx)` (59L) — `MarkdownContent` (`react-markdown` + `remark-gfm` + `rehype-slug`).
 
 ---
 

@@ -14,11 +14,11 @@ test('parses added, modified, and deleted paths from a NUL-delimited diff', () =
 });
 
 test('keeps both endpoints for renamed files so sensitive old paths remain detectable', () => {
-  assert.deepEqual(parseChangedFiles('R100\0packages/auth/src/old.ts\0apps/board/src/new.tsx\0'), [
+  assert.deepEqual(parseChangedFiles('R100\0../mw-auth/src/old.ts\0apps/board/src/new.tsx\0'), [
     {
       status: 'R',
       path: 'apps/board/src/new.tsx',
-      previousPath: 'packages/auth/src/old.ts',
+      previousPath: '../mw-auth/src/old.ts',
     },
   ]);
 });

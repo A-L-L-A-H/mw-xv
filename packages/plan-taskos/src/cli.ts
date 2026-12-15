@@ -45,7 +45,7 @@ import { queryBlastRadiusImpact } from "./brain/knowledge-graph.js";
 import { runNonRemSleepConsolidation } from "./brain/episodic-memory.js";
 import { compileCognitiveMicroBrief } from "./runner/brief-compiler.js";
 import { claimTaskLease, releaseTaskLease } from "./runner/lease-manager.js";
-import { executeVerifyCommands } from "./runner/scope-gate.js";
+import { executeVerifyCommands, inspectChangedFiles } from "./runner/scope-gate.js";
 import { completeMicroTask, recordMicroTaskFailure } from "./runner/proof-runner.js";
 import { exportSwarmWaveManifest } from "./adapters/swarm.adapter.js";
 import { parseGitHubIssueToIntakeDraft } from "./adapters/github.adapter.js";
@@ -361,10 +361,15 @@ async function cmdComplete(repoRoot: string, args: ParsedArgs, json: boolean): P
   const { bundle } = await findTask(repoRoot, args.flags.plan as string | undefined, taskId);
   const store = await openStoreFor(repoRoot);
   try {
+    const baseline = bundle.manifest.execution_policy.require_clean_scope
+      ? (await inspectChangedFiles(repoRoot)).all
+      : [];
     const result = await completeMicroTask(store, repoRoot, bundle.manifest.plan_id, taskId, {
       sessionId: (args.flags.session as string | undefined) ?? `cli-${Date.now()}`,
       agentRuntime: (args.flags.agent as string | undefined) ?? "cli",
       autoCommit: args.flags.commit === true,
+      requireCleanScope: bundle.manifest.execution_policy.require_clean_scope,
+      baselineDirtyFiles: baseline,
     });
     out(result, json);
     if (!result.ok) process.exitCode = 1;

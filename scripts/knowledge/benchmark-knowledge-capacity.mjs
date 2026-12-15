@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { runComplianceAudit } from './verify-compliance-scan.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const knowledgeEntry = new URL('../../packages/knowledge/dist/src/index.js', import.meta.url);
+const knowledgeEntry = new URL('../../../mw-knowledge/dist/src/index.js', import.meta.url);
 const researchEntry = new URL('../../packages/research/dist/index.js', import.meta.url);
 const benchmarkFixturesPath = path.join(
   repositoryRoot,

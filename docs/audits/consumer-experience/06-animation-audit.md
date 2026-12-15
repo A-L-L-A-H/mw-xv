@@ -14,7 +14,7 @@ MoonWitness possesses an unexpectedly rich, deterministic scene/animation/audio 
 
 **Critical Consumer Disconnect:** Almost none of the advanced scene/motion/audio infrastructure is wired into production consumer routes (`apps/board` or `apps/desktop`):
 
-- `LayeredScene`, `SpritePlayer`, `SceneParticles`, `ComicSceneTransition`, `createSceneTimeline`, and `createSceneSoundscapeController` are used **exclusively** in [`apps/ui-catalog/src/SceneLab.tsx`](../../../apps/ui-catalog/src/SceneLab.tsx) and [`apps/ui-catalog/src/FXLab.tsx`](../../../apps/ui-catalog/src/FXLab.tsx).
+- `LayeredScene`, `SpritePlayer`, `SceneParticles`, `ComicSceneTransition`, `createSceneTimeline`, and `createSceneSoundscapeController` are used **exclusively** in ``apps/ui-catalog/src/SceneLab.tsx` (../../../apps/ui-catalog/src/SceneLab.tsx)` and ``apps/ui-catalog/src/FXLab.tsx` (../../../apps/ui-catalog/src/FXLab.tsx)`.
 - `useSfx().play(...)` is called in **only 1 production location** (`apps/board/src/board-pages/auth-page.tsx:90` on login/register success), even though `SoundProvider` wraps both `apps/board` and `apps/desktop` and `SoundToggle` sits in the persistent topbar.
 - `MotionConfig reducedMotion="user"` (`motion/react`) wraps `BoardProviders` (`apps/board/src/providers.tsx:18`), yet zero components in `apps/board` or `packages/ui` actually use `motion/react` primitives—all motion is CSS keyframes + custom RAF loops.
 - Several subtle `prefers-reduced-motion` and offscreen-visibility defects exist in `effects.tsx`, `use-animation-visibility.ts`, `scene-particles.tsx`, `scene-transitions.tsx`, and `components.css`.

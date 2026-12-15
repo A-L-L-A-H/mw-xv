@@ -1,5 +1,6 @@
 export type PlatformErrorCode =
   | 'validation_failed'
+  | 'unauthorized'
   | 'access_denied'
   | 'not_found'
   | 'concurrency_conflict'

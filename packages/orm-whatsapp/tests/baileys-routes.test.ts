@@ -220,9 +220,13 @@ describe('@moonwitness/orm-whatsapp Baileys HTTP routes integration', () => {
 
   it('handles QR pairing, device status, messaging, actions, groups, and logout via HTTP routes with zero network calls', async () => {
     vi.stubEnv('WHATSAPP_DRIVER', 'baileys');
-    const fetchSpy = vi.fn<typeof fetch>(async () => {
-      throw new Error('Unexpected external network fetch in Baileys mode');
-    });
+    const fetchSpy = vi.fn<typeof fetch>(
+      Object.assign(async () => {
+        throw new Error('Unexpected external network fetch in Baileys mode');
+      }, {
+        preconnect: async () => {},
+      })
+    );
     vi.stubGlobal('fetch', fetchSpy);
 
     const authDir = await makeTempAuthDir();
@@ -456,9 +460,13 @@ describe('@moonwitness/orm-whatsapp Baileys HTTP routes integration', () => {
 
   it('routes /app/* lifecycle, media uploads, /send/presence, /user/info, and QR binary endpoints in Baileys mode', async () => {
     vi.stubEnv('WHATSAPP_DRIVER', 'baileys');
-    const fetchSpy = vi.fn<typeof fetch>(async () => {
-      throw new Error('Unexpected external network fetch in Baileys mode');
-    });
+    const fetchSpy = vi.fn<typeof fetch>(
+      Object.assign(async () => {
+        throw new Error('Unexpected external network fetch in Baileys mode');
+      }, {
+        preconnect: async () => {},
+      })
+    );
     vi.stubGlobal('fetch', fetchSpy);
 
     const authDir = await makeTempAuthDir();

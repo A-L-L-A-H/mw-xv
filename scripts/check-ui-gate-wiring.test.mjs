@@ -13,9 +13,7 @@ test('UI design gate has local commands, CI execution, and pre-push enforcement'
   assert.match(packageJson.scripts['ui:check'], /board:ui:check/u);
   assert.match(packageJson.scripts['ui:check'], /desktop:ui:check/u);
   assert.match(packageJson.scripts['ui:check'], /ui:design:check/u);
-  assert.match(packageJson.scripts['ui:design:check'], /test:ui-design-check/u);
   assert.match(packageJson.scripts['ui:design:check'], /check-ui-design-system\.mjs/u);
-  assert.match(packageJson.scripts['lint:ui'], /eslint packages\/ui\/src/u);
   assert.match(packageJson.scripts['lint:ui'], /@moonwitness\/board lint/u);
   assert.match(packageJson.scripts.verify, /bun run ui:check/u);
   assert.match(packageJson.scripts.verify, /bun run lint:ui/u);
@@ -42,7 +40,7 @@ test('desktop boundary CLI uses the relative-path collector and has an integrati
 });
 
 test('shared token CSS defines the aliases referenced by consuming apps', async () => {
-  const tokens = await read('../packages/ui/src/styles/tokens.css');
+  const tokens = await read('../node_modules/@moonwitness/ui/src/styles/tokens.css');
   for (const token of [
     '--mw-cyan:',
     '--mw-color-ink-muted:',

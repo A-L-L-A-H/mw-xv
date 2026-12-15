@@ -29,7 +29,7 @@
 
 ## 2. Addon-First Domain Model Catalog (`@moonwitness/orm-ai`, `DOC.3`)
 
-All durable AI Corporation state is declared in [`packages/orm-ai/src/manifest.ts`](../../packages/orm-ai/src/manifest.ts) (`addon: 'ai'`, `version: '1.0.0'`, depending on `base`, `organization`, `jobs`, `workflow`, `orm-storage`). Direct generic CRUD access (`/api/ai.*` and `/jsonrpc`) is blocked via `INTERNAL_PREFIXES` in [`apps/api/src/auth/policy.ts`](../../apps/api/src/auth/policy.ts).
+All durable AI Corporation state is declared in [`packages/orm-ai/src/manifest.ts`](../../packages/orm-ai/src/manifest.ts) (`addon: 'ai'`, `version: '1.0.0'`, depending on `base`, `organization`, `jobs`, `workflow`, `orm-storage`). Direct generic CRUD access (`/api/ai.*` and `/jsonrpc`) is blocked via `INTERNAL_PREFIXES` in ``apps/api/src/auth/policy.ts` (../../apps/api/src/auth/policy.ts)`.
 
 | Model Name                | Table                      | Primary Purpose & Key Invariants                                                                                                                                                                                                                   |
 | ------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

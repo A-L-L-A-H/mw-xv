@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, '../..');
 const cli = path.join(scriptDirectory, 'validate.mjs');
-const fixture = path.join(repositoryRoot, 'packages/knowledge/tests/fixtures/validator-dataset');
+const fixture = path.resolve(repositoryRoot, '../mw-knowledge/tests/fixtures/validator-dataset');
 
 async function withFreshDataset(run) {
   const temporaryRoot = await mkdtemp(path.join(tmpdir(), 'moonwitness-knowledge-validator-'));

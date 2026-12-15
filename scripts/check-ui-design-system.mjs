@@ -257,7 +257,7 @@ export function auditUiSources(files, uiManifest, options = {}) {
   for (const { file } of sources) {
     if (/^packages\/ui\/src\/components\/.+\.tsx$/.test(file)) {
       const subpath = `./${file.slice('packages/ui/src/'.length, -4)}`;
-      if (!exports.includes(subpath)) {
+      if (!exported(subpath, exports)) {
         add(
           file,
           0,
@@ -726,29 +726,43 @@ async function readManifest(file) {
 export async function auditWorkspaceUi(root, options = {}) {
   const policy = options.policy ?? (await loadUiGovernancePolicy(root));
   const uiManifest =
-    options.uiManifest ?? (await readManifest(path.join(root, 'packages/ui/package.json')));
+    options.uiManifest ??
+    (await readManifest(
+      (await optionalStat(path.join(root, 'packages/ui/package.json')))
+        ? path.join(root, 'packages/ui/package.json')
+        : path.join(root, 'node_modules/@moonwitness/ui/package.json')
+    ));
   const governance = await auditWorkspacePolicy(root, { policy, uiManifest });
   const files = [];
   const sourceByFile = new Map();
-  const addFile = async (file) => {
+  const addFile = async (file, actualPath) => {
     if (sourceByFile.has(file)) return;
-    const source = await readFile(path.join(root, file), 'utf8');
+    const source = await readFile(actualPath ?? path.join(root, file), 'utf8');
     sourceByFile.set(file, source);
     files.push({ file, source });
   };
-  const scan = async (directory) => {
+  const scanDir = async (directory, mapRelative) => {
     for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) =>
       lexicalCompare(a.name, b.name)
     )) {
       const full = path.join(directory, entry.name);
       if (entry.isDirectory()) {
         if (!['node_modules', 'dist', 'generated', '.next', '.next-e2e'].includes(entry.name))
-          await scan(full);
+          await scanDir(full, mapRelative);
       } else if (entry.isFile() && /(?:\.css|\.[cm]?[jt]sx?)$/.test(entry.name))
-        await addFile(normalizeFile(path.relative(root, full)));
+        await addFile(normalizeFile(mapRelative(full)), full);
     }
   };
-  await scan(path.join(root, 'packages/ui/src'));
+  const localUiSrc = path.join(root, 'packages/ui/src');
+  const installedUiSrc = path.join(root, 'node_modules/@moonwitness/ui/src');
+  if (await optionalStat(localUiSrc)) {
+    await scanDir(localUiSrc, (full) => path.relative(root, full));
+  } else if (await optionalStat(installedUiSrc)) {
+    // Remap installed paths to packages/ui/src/... so baseline fingerprints stay valid.
+    await scanDir(installedUiSrc, (full) =>
+      path.join('packages/ui/src', path.relative(installedUiSrc, full))
+    );
+  }
   for (const app of governance.adoption) for (const file of app.scannedFiles) await addFile(file);
 
   const report = auditUiSources(files, uiManifest, { policy });

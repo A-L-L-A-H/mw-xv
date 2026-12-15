@@ -50,11 +50,13 @@ describe("proof-runner: out-of-scope rejection, verify failure escalation, circu
   });
 
   async function initializeTestRepo(repoPath: string) {
-    // Initialize git repo
+    // Initialize git repo. Override the user-level hooks path so test commits
+    // never run repository governance hooks against isolated temp repositories.
     const { execSync } = await import("node:child_process");
-    execSync("git init", { cwd: repoPath, encoding: "utf8" });
-    execSync("git config user.name 'Test User'", { cwd: repoPath, encoding: "utf8" });
-    execSync("git config user.email 'test@example.com'", { cwd: repoPath, encoding: "utf8" });
+    const gitExec = (cmd: string) => execSync(`git -c core.hooksPath=/dev/null ${cmd}`, { cwd: repoPath, encoding: "utf8" });
+    gitExec("init");
+    gitExec("config user.name 'Test User'");
+    gitExec("config user.email 'test@example.com'");
 
     // Create minimal plan structure
     const planDir = join(repoPath, ".plan", PLAN_ID);
@@ -128,8 +130,8 @@ describe("proof-runner: out-of-scope rejection, verify failure escalation, circu
     await writeFile(join(repoPath, "packages", "bar.ts"), "export const bar = 2;\n", "utf8");
 
     // Initial commit
-    execSync("git add -A", { cwd: repoPath, encoding: "utf8" });
-    execSync('git commit -m "initial"', { cwd: repoPath, encoding: "utf8" });
+    gitExec("add -A");
+    gitExec('commit -m "initial"');
   }
 
   // Helper to create injectable runners for os.tmpdir() testing

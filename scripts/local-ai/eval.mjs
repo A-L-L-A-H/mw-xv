@@ -155,7 +155,7 @@ function validateStrictEnvelope(suppliedSourceIds) {
  */
 export async function runLocalAiEval(options = {}) {
   const localAi = await import(
-    pathToFileURL(path.join(repositoryRoot, 'packages/local-ai/dist/index.js')).href
+    pathToFileURL(path.resolve(repositoryRoot, '../mw-local-ai/dist/index.js')).href
   );
   const evalRoot = options.repositoryRoot ? path.resolve(options.repositoryRoot) : repositoryRoot;
   const cases = [];
