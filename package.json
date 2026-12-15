@@ -5,7 +5,8 @@
   "license": "ISC",
   "type": "module",
   "scripts": {
-    "dev": "bun --filter @moonwitness/ui build && node scripts/run-local-services.mjs dev",
+    "dev": "bun --filter @moonwitness/ui build && bun --filter @moonwitness/board dev",
+    "dev:full": "bun --filter @moonwitness/ui build && node scripts/run-local-services.mjs dev",
     "dev:api": "bun --filter @moonwitness/api dev",
     "dev:board": "bun --filter @moonwitness/board dev",
     "desktop:build": "bun --filter @moonwitness/types build && bun --filter @moonwitness/desktop... build && bun --filter @moonwitness/desktop build:web",
